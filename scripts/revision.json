@@ -1,6 +1,6 @@
 {
   "excluir_usuarios": [
-    "@RocioFranco-mb4tx",
+    "@NoliRafa",
     "@bettydonati1811",
     "@Elisamicozzi6950",
     "@Paulensis",
@@ -172,6 +172,13 @@
       "Pais": "Argentina",
       "lat": -26.5869996,
       "lon": -66.9413064
+    },
+    "@RocioFranco-mb4tx": {
+      "Lugar": "Coronel Bogado",
+      "Provincia": "Santa Fe",
+      "Pais": "Argentina",
+      "lat": -33.3158545,
+      "lon": -60.6026772
     }
   },
   "incluir": {

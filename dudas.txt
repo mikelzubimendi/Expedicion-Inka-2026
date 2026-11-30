@@ -22,21 +22,22 @@ Para resolver un caso:
 - Detectado: **9 de Julio, Buenos Aires, Argentina** (Georef, confianza baja).
 - Duda: puede ser la fecha (9 de julio) o una localidad. Además hay 9 de Julio en
   Corrientes y en San Juan.
-- Estado: **EXCLUIDO** hasta confirmar.
+- Estado: EXCLUIR
+
 
 ### @RocioFranco-mb4tx
 - Mensaje: `saludos desde Coro el Bogado Sante Fe`
 - Detectado originalmente: **Paraje El Cajón, Córdoba** (mal).
 - Duda: parece “Coronda” o “Coronel Bogado”, ambos en Santa Fe. No se pudo resolver
   con certeza.
-- Estado: **EXCLUIDO** hasta confirmar.
+- Estado: CORREGIR, pasar a "Coronel Bogado"
 
 ### @pachicojordandeurries3903
 - Mensaje: `siguiéndoles desde S.José`
 - Detectado: **San José, California, Estados Unidos** (por diccionario).
 - Duda: “S.José” puede ser San José de Costa Rica, California o San José (Entre Ríos,
   Argentina); el mensaje no aclara país.
-- Estado: **EXCLUIDO** hasta confirmar.
+- Estado: EXCLUIR
 
 ---
 
@@ -46,36 +47,43 @@ Para resolver un caso:
 - Mensaje: `saludos desde Ingeniero Budge city`
 - Antes: Pablo Nogués, Buenos Aires (mal).
 - Ahora: **Ingeniero Budge, Buenos Aires, Argentina**.
+- Estado: CONFIRMADO
 
 ### @marcelarueda9528
 - Mensaje: `...saludos desde Choya S.E`
 - Antes: Choya, Catamarca (mal).
 - Ahora: **Choya, Santiago del Estero, Argentina** (“S.E” = Santiago del Estero).
+- Estado: CONFIRMADO
 
 ### @gabrielarearte8959
 - Mensaje: `Saludos desde Roque Saenz Peña, Chaco !`
 - Antes: Río Cuarto, Córdoba (mal).
 - Ahora: **Presidencia Roque Sáenz Peña, Chaco, Argentina**.
+- Estado: CONFIRMADO
 
 ### @NeliFernandez-w4x
 - Mensaje: `los veo desde ZONDA San Juan...`
 - Antes: San Juan (provincia).
 - Ahora: **Zonda, San Juan, Argentina**.
+- Estado: CONFIRMADO
 
 ### @capiLenSan
 - Mensaje: `saludos desde Fortaleza Brasil!!!`
 - Antes: Fortaleza, San Pablo (mal; hay una localidad homónima).
 - Ahora: **Fortaleza, Ceará, Brasil**.
+- Estado: CONFIRMADO
 
 ### @danielnavarro3734
 - Mensaje: `DESDE URUGUAY MONTEVIDEO...`
 - Antes: Uruguay (centroide del país).
 - Ahora: **Montevideo, Uruguay**.
+- Estado: CONFIRMADO
 
 ### @PantallasInteractivas-v8x
 - Mensaje: `...somos de Uruguay de escuela 11 de la ciudad de Paysandú...`
 - Antes: Uruguay (centroide del país).
 - Ahora: **Paysandú, Uruguay**.
+- Estado: CONFIRMADO
 
 ### @g.a.m8485
 - Mensaje: `SALUDOS DESDE Las Heras, Pcia de Buenos Aires...`
@@ -83,6 +91,7 @@ Para resolver un caso:
 - Ahora: **General Las Heras, Buenos Aires, Argentina**.
 - Duda menor: podría referirse a otro “Las Heras” (CABA, Mendoza o Santa Cruz), pero el
   mensaje aclara “Pcia de Buenos Aires”.
+- Estado: CONFIRMADO
 
 ### @ignaciopagani7187
 - Mensaje: `saludos desde laguna blanca`
@@ -90,21 +99,25 @@ Para resolver un caso:
 - Ahora: **Laguna Blanca, Catamarca, Argentina** (Departamento Belén, dentro de la
   Reserva de Biosfera Laguna Blanca).
 - Confirmado por búsqueda: se trata de un guía turístico de Belén que trabaja en la reserva.
+- Estado: CONFIRMADO
 
 ### @luciamassry9984
 - Mensaje: `Saludos desde Nqn!!!`
 - Detectado: **Neuquén, Neuquén, Argentina**.
 - Duda menor: “Nqn” es la abreviación habitual de Neuquén. Se mantiene.
+- Estado: CONFIRMADO
 
 ### @LicetPatriciaAlvaro
 - Mensaje: `Saludos desde Cusco`
 - Antes: Cuzco, con coordenadas propias (feature separada de Cusco).
 - Ahora: **Cusco, Cusco, Perú** (se unificó con la otra entrada).
+- Estado: CONFIRMADO
 
 ### @NoliRafa
 - Mensaje: `SALUDOS DESDE LAGO MATIRO!`
 - Antes: figuraba solo como **Lago**.
 - Ahora: **Lago Matiro, Calabria, Italia**.
+- Estado: EXCLUIR, no queda claro qué lugar es
 
 ---
 
