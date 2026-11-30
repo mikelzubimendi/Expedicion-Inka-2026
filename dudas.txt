@@ -178,3 +178,65 @@ Listado completo de confianza baja de esta corrida (28):
    git commit -m "Ajustar lugares dudosos"
    git push origin main
    ```
+
+---
+
+## 5. Decisiones de la fusión de la rama `extras` (2026-11-30)
+
+Se fusionó `origin/extras`, que mejora la detección de provincias, localidades
+homónimas y mensajes cortos. Al comparar el mapa anterior con el regenerado se
+revisaron estos cambios:
+
+### Menciones de provincia
+
+Si el usuario nombra solo la provincia, **se deja en la provincia**, no en la capital.
+Esto mueve a los oyentes de las capitales al centroide provincial:
+
+- 47 usuarios de San Fernando del Valle de Catamarca → **Catamarca**.
+- 36 usuarios de San Miguel de Tucumán → **Tucumán**.
+- 31 usuarios de San Salvador de Jujuy → **Jujuy**.
+- 32 usuarios de CABA que solo dijeron “Buenos Aires” → **Buenos Aires**.
+
+La decisión es mantener ese criterio: refleja lo que escribió cada persona. Si más
+adelante se prefiere la capital, se puede revertir desde la lógica de resolución de
+provincias.
+
+### Correcciones puntuales
+
+Estos usuarios empeoraron con la nueva lógica y se corrigieron a mano:
+
+- `@briannicolassoto4689` → **Lomas de Zamora** (había quedado en Buenos Aires).
+- `@carlaruiz1810` → **Ciudad del Libertador General San Martín** (había quedado en Buenos Aires).
+- `@gracielagoldsmidt5164` → **Bialet Massé** (había quedado en Córdoba).
+- `@jardincolegioclubestudiant9871` → **La Plata** (había quedado en El Jardín).
+- `@joaquinaquino107` → **Chajarí** (había quedado en Entre Ríos).
+- `@antoniovazquez6191` → **General Las Heras** (había quedado en Buenos Aires).
+
+### Usuarios recuperados
+
+La nueva lógica los dejó sin ubicación, pero el mensaje era claro:
+
+- `@PantallasInteractivas-v8x` → **Paysandú, Uruguay**.
+- `@AgustinaMacarenaMoreno` → **Londres, Catamarca**.
+- `@noemiperri6831` → **Londres, Catamarca**.
+
+Los demás usuarios que desaparecieron eran falsos positivos de lugares como Nono,
+Paula, Boca, Florencia, Jarilla o Londres usado como tema de conversación.
+
+### Excluidos
+
+- `@devendetta2`: había quedado en **Mendoza** por un comentario sobre los incas, no
+  por su ubicación. Antes figuraba en Morteros por otra frase que tampoco indicaba
+  dónde estaba.
+- `@arqueologiadesupervivencia`: había quedado en **El Cuadrado** por una frase sobre
+  una huella de poste. Tampoco hay una ubicación personal confiable.
+
+### Duplicado
+
+`@martinatencio2668` había quedado en **Jáchal** y en **San Juan**. Se dejó solo en
+**Jáchal**, que es la localidad que él mismo aclaró.
+
+### Tildes
+
+Se restauraron las grafías **Canadá** y **México** para los usuarios que ya estaban
+publicados con tilde antes de la fusión.

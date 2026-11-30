@@ -18,7 +18,9 @@
     "@camilaraverta2018",
     "@eledelarosa3261",
     "@Saraceramica",
-    "@pachicojordandeurries3903"
+    "@pachicojordandeurries3903",
+    "@devendetta2",
+    "@arqueologiadesupervivencia"
   ],
   "excluir_lugares": [
     "El Metal",
@@ -284,6 +286,110 @@
       "lat": -32.10359,
       "lon": -64.75452,
       "Tipo": "localidad"
+    },
+    "@briannicolassoto4689": {
+      "Lugar": "Lomas de Zamora",
+      "Provincia": "Buenos Aires",
+      "Pais": "Argentina",
+      "lat": -34.75961,
+      "lon": -58.39947,
+      "Tipo": "localidad"
+    },
+    "@carlaruiz1810": {
+      "Lugar": "Ciudad del Libertador General San Martín",
+      "Provincia": "Buenos Aires",
+      "Pais": "Argentina",
+      "lat": -34.57716,
+      "lon": -58.53772,
+      "Tipo": "localidad"
+    },
+    "@gracielagoldsmidt5164": {
+      "Lugar": "Bialet Massé",
+      "Provincia": "Córdoba",
+      "Pais": "Argentina",
+      "lat": -31.31435,
+      "lon": -64.46153,
+      "Tipo": "localidad"
+    },
+    "@jardincolegioclubestudiant9871": {
+      "Lugar": "La Plata",
+      "Provincia": "Buenos Aires",
+      "Pais": "Argentina",
+      "lat": -34.9155,
+      "lon": -57.94799,
+      "Tipo": "localidad"
+    },
+    "@joaquinaquino107": {
+      "Lugar": "Chajarí",
+      "Provincia": "Entre Ríos",
+      "Pais": "Argentina",
+      "lat": -30.75472,
+      "lon": -57.98179,
+      "Tipo": "localidad"
+    },
+    "@antoniovazquez6191": {
+      "Lugar": "General Las Heras",
+      "Provincia": "Buenos Aires",
+      "Pais": "Argentina",
+      "lat": -34.92803,
+      "lon": -58.94454,
+      "Tipo": "localidad"
+    },
+    "@martinatencio2668": {
+      "Lugar": "Jáchal",
+      "Provincia": "San Juan",
+      "Pais": "Argentina",
+      "lat": -30.24175,
+      "lon": -68.74646,
+      "Tipo": "localidad"
+    },
+    "@Adri_Marina": {
+      "Lugar": "Canadá",
+      "Provincia": "",
+      "Pais": "Canadá",
+      "lat": 56.1304,
+      "lon": -106.3468,
+      "Tipo": "pais"
+    },
+    "@LuciaAlonsoinvan": {
+      "Lugar": "Canadá",
+      "Provincia": "",
+      "Pais": "Canadá",
+      "lat": 56.1304,
+      "lon": -106.3468,
+      "Tipo": "pais"
+    },
+    "@anabelamartinez4962": {
+      "Lugar": "México",
+      "Provincia": "",
+      "Pais": "México",
+      "lat": 23.6345,
+      "lon": -102.5528,
+      "Tipo": "pais"
+    },
+    "@argenisvazquezvargas4508": {
+      "Lugar": "México",
+      "Provincia": "",
+      "Pais": "México",
+      "lat": 23.6345,
+      "lon": -102.5528,
+      "Tipo": "pais"
+    },
+    "@bryanestrada1810": {
+      "Lugar": "México",
+      "Provincia": "",
+      "Pais": "México",
+      "lat": 23.6345,
+      "lon": -102.5528,
+      "Tipo": "pais"
+    },
+    "@dianaweisburd": {
+      "Lugar": "México",
+      "Provincia": "",
+      "Pais": "México",
+      "lat": 23.6345,
+      "lon": -102.5528,
+      "Tipo": "pais"
     }
   },
   "incluir": {
@@ -545,6 +651,30 @@
       "Pais": "Suecia",
       "lat": 57.70887,
       "lon": 11.97456,
+      "Tipo": "localidad"
+    },
+    "@PantallasInteractivas-v8x": {
+      "Lugar": "Paysandú",
+      "Provincia": "Paysandú",
+      "Pais": "Uruguay",
+      "lat": -32.32173,
+      "lon": -58.08921,
+      "Tipo": "localidad"
+    },
+    "@AgustinaMacarenaMoreno": {
+      "Lugar": "Londres",
+      "Provincia": "Catamarca",
+      "Pais": "Argentina",
+      "lat": -27.71257,
+      "lon": -67.13551,
+      "Tipo": "localidad"
+    },
+    "@noemiperri6831": {
+      "Lugar": "Londres",
+      "Provincia": "Catamarca",
+      "Pais": "Argentina",
+      "lat": -27.71257,
+      "lon": -67.13551,
       "Tipo": "localidad"
     }
   },
