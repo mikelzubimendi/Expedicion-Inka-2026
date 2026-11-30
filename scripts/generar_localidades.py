@@ -287,6 +287,9 @@ EXTRA_PLACES = {
     "el shincal": ("El Shincal", "Catamarca", "Argentina", -27.6847, -67.1769),
     "fiorito": ("Fiorito", "Buenos Aires", "Argentina", -34.7000, -58.3167),
     "valle viejo": ("Valle Viejo", "Catamarca", "Argentina", -28.4667, -65.7167),
+    "roque saenz pena": ("Presidencia Roque Sáenz Peña", "Chaco", "Argentina", -26.7909701, -60.441295),
+    "parque nacional los alerces": ("Parque Nacional Los Alerces", "Chubut", "Argentina", -42.8500, -71.8300),
+    "los alerces": ("Parque Nacional Los Alerces", "Chubut", "Argentina", -42.8500, -71.8300),
 }
 
 # Ciudades y regiones del exterior que aparecen en el chat y que no están en
@@ -310,6 +313,12 @@ FOREIGN_PLACES = {
     "cusco": ("Cusco", "Cusco", "Perú", -13.5319, -71.9675),
     "cuzco": ("Cusco", "Cusco", "Perú", -13.5319, -71.9675),
     "el cusco": ("Cusco", "Cusco", "Perú", -13.5319, -71.9675),
+    "chicago": ("Chicago", "Illinois", "Estados Unidos", 41.8781, -87.6298),
+    "philadelphia": ("Filadelfia", "Pensilvania", "Estados Unidos", 39.9526, -75.1652),
+    "filadelfia": ("Filadelfia", "Pensilvania", "Estados Unidos", 39.9526, -75.1652),
+    "tarragona": ("Tarragona", "Cataluña", "España", 41.1189, 1.2445),
+    "valencia españa": ("Valencia", "Comunidad Valenciana", "España", 39.4699, -0.3763),
+    "holanda": ("Países Bajos", None, "Países Bajos", 52.1326, 5.2913),
 }
 
 # Alias de localidades que aparecen escritas de forma coloquial o abreviada.
@@ -372,6 +381,18 @@ PLACE_ALIASES = {
     "corcoba": "Córdoba",
     "santiago de estero": "Santiago del Estero",
     "misones": "Misiones",
+    "saenz pena": "Presidencia Roque Sáenz Peña",
+    "saenz peña": "Presidencia Roque Sáenz Peña",
+}
+
+# Alias que también son provincias o la capital: solo se aceptan al principio
+# de la frase, nunca en el medio, para no pisar la localidad mencionada.
+AMBIGUOUS_ANYWHERE_ALIASES = {
+    "buenos aires", "bs as", "bsas", "bs.as", "baires", "caba", "capital federal",
+    "catamarca", "tucuman", "jujuy", "cordoba", "santa fe", "salta", "mendoza",
+    "la rioja", "san juan", "san luis", "corrientes", "misiones", "chaco",
+    "formosa", "neuquen", "rio negro", "chubut", "santa cruz", "tierra del fuego",
+    "la pampa", "entre rios", "santiago del estero", "sgo del estero", "sde",
 }
 
 # Nombres ambiguos: provincia a la que se los asocia por defecto.
@@ -659,15 +680,6 @@ class Gazetteer:
 
         # Ordenar candidatos: preferir entidades/localidades simples sobre
         # componentes, y luego por nombre.
-        for name, places in self.by_name.items():
-            places.sort(key=lambda p: (p.nombre != p.nombre.title(), p.nombre))
-            first = name.split()[0]
-            self.by_first[first].append((name, places[0]))
-            for place in places[1:]:
-                self.by_first[first].append((name, place))
-        for first in self.by_first:
-            self.by_first[first].sort(key=lambda item: len(item[0]), reverse=True)
-
         for row in provincias:
             name = (row.get("nombre") or "").strip()
             coords = row.get("centroide") or {}
@@ -683,6 +695,15 @@ class Gazetteer:
                           tipo, "alta", "Georef provincias")
             self.provinces[norm(name)] = place
             self.by_name[norm(name)].append(place)
+
+        for name, places in self.by_name.items():
+            places.sort(key=lambda p: (p.nombre != p.nombre.title(), p.nombre))
+            first = name.split()[0]
+            self.by_first[first].append((name, places[0]))
+            for place in places[1:]:
+                self.by_first[first].append((name, place))
+        for first in self.by_first:
+            self.by_first[first].sort(key=lambda item: len(item[0]), reverse=True)
 
     def names_for(self, phrase: str) -> list[tuple[str, Place]]:
         token = phrase.split()[0] if phrase.split() else ""
@@ -979,6 +1000,52 @@ def is_generic_short(normalized: str) -> bool:
     return False
 
 
+# Los mensajes cortos se usan como pista de ubicación cuando son, en la
+# práctica, el nombre del lugar. Estos nombres también son palabras comunes,
+# nombres de personas o clubes, así que exigen que el mensaje sea casi
+# exclusivamente el nombre del lugar. Evita casos como
+# "nono no se vaynnnnmm" -> Nono (Córdoba) o "Paula Esposito" -> Paula.
+SHORT_MESSAGE_STRICT_PLACES = {
+    "nono", "paula", "florencia", "malena", "boca", "el pato", "jarilla",
+    "morteros", "la reduccion", "las malvinas", "egipto", "londres", "el jardin",
+}
+
+# Para estos lugares hace falta una pista locativa explícita ("desde", "soy
+# de", etc.): el nombre por sí solo es demasiado ambiguo.
+SHORT_MESSAGE_REQUIRES_CUE = {"boca", "paula", "florencia", "malena"}
+
+SHORT_MESSAGE_STRICT_IGNORE = {
+    "no", "se", "por", "para", "que", "es", "son", "con", "sin", "culon",
+    "esposito", "asado", "argentinas", "llama", "queda", "depende", "tiene",
+    "tienen", "visitar", "lados", "todo", "todos", "tambien", "también",
+    "combustible", "utilice", "ahi", "ahí", "mismo", "localidad", "pueblo",
+}
+
+
+def short_message_is_plausible(phrase: str, place: Place, rule: str) -> bool:
+    """Filtra mensajes cortos que solo mencionan un lugar de pasada."""
+    if rule != "mensaje corto":
+        return True
+
+    normalized = norm(phrase)
+    place_key = norm(place.nombre)
+    if place_key in SHORT_MESSAGE_REQUIRES_CUE:
+        return False
+
+    if place_key not in SHORT_MESSAGE_STRICT_PLACES:
+        return True
+
+    place_tokens = place_key.split()
+    tokens = normalized.split()
+    if tokens[:len(place_tokens)] != place_tokens:
+        return False
+
+    rest = tokens[len(place_tokens):]
+    if len(rest) > 2:
+        return False
+    return not any(token in SHORT_MESSAGE_STRICT_IGNORE for token in rest)
+
+
 def detect_province(text: str) -> str | None:
     normalized = norm(text)
     explicit = re.search(r"\b(?:provincia|pcia|prov)\s+de\s+([a-zñ ]+)", normalized)
@@ -997,7 +1064,12 @@ def detect_country(phrase: str) -> str | None:
     normalized = norm(phrase)
     normalized = COUNTRY_ALIASES.get(normalized, normalized)
     for country in sorted(COUNTRIES, key=len, reverse=True):
-        if normalized == country or normalized.startswith(country + " "):
+        if normalized == country:
+            return country
+        # "Cañada de Gómez" empieza con "canada" al normalizar, pero es una
+        # localidad argentina. No confundir un país con el inicio de un
+        # topónimo compuesto.
+        if normalized.startswith(country + " ") and not normalized.startswith(country + " de "):
             return country
     return None
 
@@ -1005,10 +1077,10 @@ def detect_country(phrase: str) -> str | None:
 def detect_country_in_text(text: str) -> str | None:
     normalized = norm(text)
     for alias, country in sorted(COUNTRY_ALIASES.items(), key=lambda item: len(item[0]), reverse=True):
-        if re.search(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])", normalized):
+        if re.search(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])(?!\s+de\b)", normalized):
             return country
     for country in sorted(COUNTRIES, key=len, reverse=True):
-        if re.search(r"(?<![a-z0-9])" + re.escape(country) + r"(?![a-z0-9])", normalized):
+        if re.search(r"(?<![a-z0-9])" + re.escape(country) + r"(?![a-z0-9])(?!\s+de\b)", normalized):
             return country
     return None
 
@@ -1099,13 +1171,17 @@ class Resolver:
         self.dictionary = dictionary or {}
         self.learned: dict[str, Place] = {}
 
-    def _learn(self, phrase: str, place: Place) -> None:
+    def _learn(self, phrase: str, place: Place, rule: str = "") -> None:
         normalized = norm(phrase)
         if not normalized or is_generic_short(normalized):
             return
         if len(normalized.split()) > 4:
             return
         if place.confianza == "baja" or place.tipo not in {"localidad", "pais", "provincia"}:
+            return
+        # No aprender frases coloquiales que solo mencionan un lugar de paso
+        # ("nono no se vaynnnnmm", "jarilla para el asado").
+        if rule == "mensaje corto" and not short_message_is_plausible(phrase, place, rule):
             return
         self.learned[normalized] = place
 
@@ -1148,26 +1224,22 @@ class Resolver:
         if foreign_context and allow_nominatim:
             place = self.geocoder.lookup(phrase, None, context_country.title())
             if place:
-                self._learn(phrase, place)
+                self._learn(phrase, place, rule)
                 return place, "Nominatim país"
-
-        dictionary_hit = self._dictionary_hit(phrase, context)
-        if dictionary_hit:
-            return replace_place(dictionary_hit, fuente="diccionario"), "diccionario"
 
         hint_for_extra = detect_province(phrase) or detect_province(context)
         extra = _prefix_extra(phrase) or EXTRA_PLACES.get(normalized)
         if extra and (not hint_for_extra or hint_for_extra == extra[1]):
             name, province, country, lat, lon = extra
             place = Place(name, province, country, lat, lon, "localidad", "alta", "lista local")
-            self._learn(phrase, place)
+            self._learn(phrase, place, rule)
             return place, "lista local"
 
         foreign = _prefix_foreign(phrase)
         if foreign:
             name, province, country, lat, lon = foreign
             place = Place(name, province, country, lat, lon, "localidad", "alta", "lista exterior")
-            self._learn(phrase, place)
+            self._learn(phrase, place, rule)
             return place, "exterior"
 
         country = detect_country(phrase)
@@ -1179,13 +1251,27 @@ class Resolver:
                 lat, lon = COUNTRY_POINTS[key]
                 place = Place(country.title(), None, country.title(), lat, lon,
                               "pais", "media", "centroide")
-                self._learn(phrase, place)
+                self._learn(phrase, place, rule)
                 return place, "país"
             if allow_nominatim:
                 place = self.geocoder.lookup_country(country)
-                self._learn(phrase, place)
+                self._learn(phrase, place, rule)
                 return place, "país"
             return None, "país sin geocodificar"
+
+        # Coincidencia directa con el gazetteer antes del diccionario y de los
+        # alias de provincia. Así "Quilmes Bs As" no termina en CABA,
+        # "Fiambalá Catamarca" no termina en la capital provincial y
+        # "Cañada de Gómez" no termina en Canadá.
+        for variant in _name_variants(phrase):
+            place, reason = self._match_gazetteer(variant, phrase, context, rule)
+            if place:
+                self._learn(phrase, place, rule)
+                return place, reason
+
+        dictionary_hit = self._dictionary_hit(phrase, context)
+        if dictionary_hit:
+            return replace_place(dictionary_hit, fuente="diccionario"), "diccionario"
 
         province_only = None
         for variant in _name_variants(phrase):
@@ -1228,20 +1314,60 @@ class Resolver:
             # homónima. En la segunda pasada se consulta Nominatim con el país.
             return None, "contexto de otro país"
 
+        # Si la frase no empieza por el lugar pero menciona una provincia
+        # ("BS AS en Quilmes", "la escuela de San Justo, La Matanza"), buscamos
+        # una localidad conocida en cualquier posición, de atrás hacia adelante.
+        if hint_for_extra:
+            normalized_phrase = norm(phrase)
+            for token in reversed(normalized_phrase.split()):
+                for name, candidate in self.gaz.names_for(token):
+                    if len(name) < 5 or candidate.tipo == "provincia":
+                        continue
+                    if re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])",
+                                 normalized_phrase):
+                        place, reason = self._resolve_name(name, phrase, context, rule)
+                        if place:
+                            self._learn(phrase, place, rule)
+                            return place, reason
+
+        # "zona sur de Bs As", "provincia de Buenos Aires": si no hay una
+        # localidad concreta, usar la provincia en lugar de la capital.
+        if hint_for_extra and re.search(
+            r"\b(?:zona|sur|norte|este|oeste|provincia|pcia|prov)\b", normalized
+        ):
+            province_place = self.gaz.provinces.get(norm(hint_for_extra))
+            if province_place:
+                self._learn(phrase, province_place, rule)
+                return province_place, "provincia"
+
         alias_hit = _prefix_alias(phrase) or _anywhere_alias(phrase)
         if alias_hit:
-            _, target = alias_hit
+            alias, target = alias_hit
+            # Una mención suelta de una provincia ("AMO MI CATAMARCA", "en
+            # Jujuy también") se publica como provincia, no como su capital.
+            # Si dice explícitamente "capital", sí usamos la ciudad.
+            if alias in AMBIGUOUS_ANYWHERE_ALIASES and "capital" not in normalized:
+                province_name = detect_province(phrase)
+                province_place = self.gaz.provinces.get(norm(province_name or ""))
+                if province_place:
+                    self._learn(phrase, province_place, rule)
+                    return province_place, "provincia"
             place, reason = self._resolve_name(norm(target), phrase, context, rule,
                                                nominatim_fallback=False)
             if place:
-                self._learn(phrase, place)
+                self._learn(phrase, place, rule)
                 return place, reason
 
-        for variant in _name_variants(phrase):
-            place, reason = self._match_gazetteer(variant, phrase, context, rule)
-            if place:
-                self._learn(phrase, place)
-                return place, reason
+        # Mención suelta de una provincia sin localidad concreta ("de Chubut",
+        # "en Misiones", "soy de Catamarca"): publicamos el centroide de la
+        # provincia. Excluimos Buenos Aires porque en el habla cotidiana suele
+        # significar CABA, que ya se resolvió más arriba.
+        province_here = detect_province(phrase)
+        if province_here and province_here != "Buenos Aires" and not foreign_context:
+            province_place = self.gaz.provinces.get(norm(province_here))
+            if province_place:
+                self._learn(phrase, province_place, rule)
+                return province_place, "provincia"
 
         if not allow_nominatim:
             return None, "sin coincidencia (sin Nominatim)"
@@ -1255,7 +1381,7 @@ class Resolver:
             if not province and not context_country:
                 place = replace_place(place, confianza="baja",
                                       detalle="Nominatim sin contexto")
-            self._learn(phrase, place)
+            self._learn(phrase, place, rule)
             return place, "Nominatim"
 
         return None, "sin coincidencia"
@@ -1392,6 +1518,8 @@ def best_for_candidates(candidates: list[tuple], resolver: Resolver,
         place, reason = resolver.resolve(phrase, message.texto, rule,
                                          allow_nominatim=allow_nominatim)
         if not place:
+            continue
+        if not short_message_is_plausible(phrase, place, rule):
             continue
         confidence = place.confianza
         if confidence == "alta" and reason == "ambigua":
