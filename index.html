@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <!-- Al cambiar styles.css o app.js, actualizar el ?v= para evitar la caché del navegador. -->
-  <link rel="stylesheet" href="styles.css?v=20261128c">
+  <link rel="stylesheet" href="styles.css?v=20261130b">
 </head>
 <body>
   <div id="map" aria-label="Mapa interactivo de localidades"></div>
@@ -70,7 +70,9 @@
     <div class="view-mode" id="view-mode" role="group" aria-label="Modo de visualización del mapa">
       <button class="view-mode__btn is-active" type="button" data-mode="cluster" aria-pressed="true" title="Agrupar los lugares según la escala">Agrupados</button>
       <button class="view-mode__btn" type="button" data-mode="points" aria-pressed="false" title="Mostrar cada lugar como punto, sin agrupar">Puntos</button>
+      <button class="view-mode__btn" type="button" data-mode="heat" aria-pressed="false" title="Mapa de calor según la cantidad de oyentes por lugar">Densidad</button>
     </div>
+    <p class="view-hint" id="view-hint" hidden>Más intenso = más oyentes en ese lugar. Elegí un lugar de la lista para verlo en detalle.</p>
 
     <div class="panel__meta">
       <span id="count" aria-live="polite">Cargando localidades…</span>
@@ -102,6 +104,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261128c"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="app.js?v=20261130b"></script>
 </body>
 </html>

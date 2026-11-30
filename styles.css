@@ -460,6 +460,13 @@ html[data-theme="light"] .live:hover {
   cursor: not-allowed;
 }
 
+.view-hint {
+  margin: -2px 20px 10px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--faint);
+}
+
 /* Meta */
 
 .panel__meta {
@@ -1120,6 +1127,10 @@ html[data-theme="light"] .leaflet-control-layers-toggle {
     margin: 0 14px 8px;
   }
 
+  .view-hint {
+    margin: -2px 14px 8px;
+  }
+
   .panel__meta {
     padding: 0 16px 8px;
   }
@@ -1135,6 +1146,7 @@ html[data-theme="light"] .leaflet-control-layers-toggle {
   .panel.is-collapsed .search,
   .panel.is-collapsed .days,
   .panel.is-collapsed .view-mode,
+  .panel.is-collapsed .view-hint,
   .panel.is-collapsed .panel__meta,
   .panel.is-collapsed .results,
   .panel.is-collapsed .cta {

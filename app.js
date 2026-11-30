@@ -2,7 +2,7 @@
 
 // Subir APP_VERSION al cambiar app.js/styles.css (también en index.html).
 // Subir DATA_VERSION al regenerar localidades.geojson.
-const APP_VERSION = '20261128c';
+const APP_VERSION = '20261130b';
 const DATA_VERSION = '20261128c';
 const DATA_URL = 'localidades.geojson?v=' + DATA_VERSION;
 const STREAM_URL = 'https://www.youtube.com/watch?v=CtAJIkQDiyQ';
@@ -19,6 +19,7 @@ const ui = {
   empty: document.getElementById('empty'),
   reset: document.getElementById('reset'),
   viewMode: document.getElementById('view-mode'),
+  viewHint: document.getElementById('view-hint'),
 };
 
 /* ---------------------------------------------------------------------------
@@ -122,6 +123,7 @@ updateThemeButtons(document.documentElement.dataset.theme);
  * ------------------------------------------------------------------------- */
 
 const canCluster = typeof L.markerClusterGroup === 'function';
+const canHeat = typeof L.heatLayer === 'function';
 const VIEW_KEY = 'mapa-inka-view';
 
 const clusterLayer = canCluster
@@ -143,18 +145,50 @@ const clusterLayer = canCluster
 
 const plainLayer = L.layerGroup();
 
+const heatLayer = canHeat
+  ? L.heatLayer([], {
+      radius: 26,
+      blur: 20,
+      // Leaflet.heat atenúa los puntos a medida que se aleja el mapa. Con un
+      // maxZoom alto, la vista inicial (zoom ~5) y "Ver todo" (zoom ~2) quedan
+      // todas con la opacidad mínima y el mapa deja de distinguir densidades.
+      maxZoom: 2,
+      minOpacity: 0.2,
+      gradient: {
+        0.0: '#2b6cff',
+        0.3: '#00d4ff',
+        0.5: '#2bff88',
+        0.7: '#ffd24a',
+        0.9: '#ff7a2e',
+        1.0: '#ff2e63',
+      },
+    })
+  : null;
+
 function storedView() {
   try {
     const value = localStorage.getItem(VIEW_KEY);
-    return value === 'cluster' || value === 'points' ? value : null;
+    return value === 'cluster' || value === 'points' || value === 'heat' ? value : null;
   } catch (error) {
     return null;
   }
 }
 
-let viewMode = canCluster && storedView() !== 'points' ? 'cluster' : 'points';
+function defaultView() {
+  if (canCluster) return 'cluster';
+  return canHeat ? 'heat' : 'points';
+}
+
+let viewMode = storedView();
+if (viewMode === 'cluster' && !canCluster) viewMode = canHeat ? 'heat' : 'points';
+if (viewMode === 'heat' && !canHeat) viewMode = canCluster ? 'cluster' : 'points';
+if (!viewMode) viewMode = defaultView();
 let markers = viewMode === 'cluster' ? clusterLayer : plainLayer;
-markers.addTo(map);
+if (viewMode === 'heat') {
+  heatLayer.addTo(map);
+} else {
+  markers.addTo(map);
+}
 
 /* ---------------------------------------------------------------------------
  * Utilidades
@@ -318,6 +352,31 @@ function personComments(person) {
     return person.comentariosPorDia[activeDay];
   }
   return person.mensaje ? [person.mensaje, ...person.comentarios] : person.comentarios;
+}
+
+/* ---------------------------------------------------------------------------
+ * Mapa de densidad
+ * ------------------------------------------------------------------------- */
+
+function heatPoints() {
+  const rows = [];
+  let max = 0;
+  for (const place of places) {
+    if (!place.onMap) continue;
+    const count = placePeople(place).length;
+    if (!count) continue;
+    rows.push([place.lat, place.lng, count]);
+    if (count > max) max = count;
+  }
+  // Escala logarítmica: la mayoría de los lugares tiene un solo oyente y con
+  // una escala lineal quedarían casi al mismo peso que las ciudades grandes.
+  const scale = Math.log1p(max || 1);
+  return rows.map(([lat, lng, count]) => [lat, lng, Math.log1p(count) / scale]);
+}
+
+function updateHeat() {
+  if (!heatLayer) return;
+  heatLayer.setLatLngs(heatPoints());
 }
 
 /* ---------------------------------------------------------------------------
@@ -597,6 +656,9 @@ function collapsePanelOnMobile() {
 
 function focusPlace(place) {
   collapsePanelOnMobile();
+  // En el mapa de densidad no hay marcadores: volvemos a puntos para abrir el
+  // popup, sin pisar la preferencia de vista guardada por el usuario.
+  if (viewMode === 'heat') setViewMode('points', false);
   if (pendingPopup) {
     map.off('moveend', pendingPopup);
     pendingPopup = null;
@@ -641,20 +703,35 @@ function focusPlace(place) {
 }
 
 function setViewMode(mode, persist) {
-  const nextMode = mode === 'cluster' && clusterLayer ? 'cluster' : 'points';
-  const nextLayer = nextMode === 'cluster' ? clusterLayer : plainLayer;
+  let nextMode = mode;
+  if (nextMode === 'cluster' && !canCluster) nextMode = canHeat ? 'heat' : 'points';
+  if (nextMode === 'heat' && !canHeat) nextMode = canCluster ? 'cluster' : 'points';
+  if (nextMode !== 'cluster' && nextMode !== 'points' && nextMode !== 'heat') nextMode = 'points';
 
-  if (nextLayer !== markers) {
+  const nextLayer = nextMode === 'cluster' ? clusterLayer : nextMode === 'points' ? plainLayer : null;
+
+  if (nextLayer && nextLayer !== markers) {
     for (const place of places) {
       if (!place.marker) continue;
       if (clusterLayer) clusterLayer.removeLayer(place.marker);
       plainLayer.removeLayer(place.marker);
       if (place.onMap) nextLayer.addLayer(place.marker);
     }
-    map.removeLayer(markers);
+    if (map.hasLayer(markers)) map.removeLayer(markers);
     nextLayer.addTo(map);
     markers = nextLayer;
+  } else if (nextLayer && nextLayer === markers && !map.hasLayer(markers)) {
+    markers.addTo(map);
   }
+
+  if (nextMode === 'heat') {
+    if (map.hasLayer(markers)) map.removeLayer(markers);
+    updateHeat();
+    if (heatLayer && !map.hasLayer(heatLayer)) heatLayer.addTo(map);
+  } else if (heatLayer && map.hasLayer(heatLayer)) {
+    map.removeLayer(heatLayer);
+  }
+
   viewMode = nextMode;
 
   if (ui.viewMode) {
@@ -666,8 +743,13 @@ function setViewMode(mode, persist) {
         button.disabled = !canCluster;
         if (!canCluster) button.title = 'El agrupamiento no está disponible';
       }
+      if (button.dataset.mode === 'heat') {
+        button.disabled = !canHeat;
+        if (!canHeat) button.title = 'El mapa de densidad no está disponible';
+      }
     });
   }
+  if (ui.viewHint) ui.viewHint.hidden = viewMode !== 'heat';
 
   if (persist) {
     try {
@@ -724,6 +806,7 @@ function applyFilter(query) {
 
   ui.empty.hidden = visible !== 0;
   ui.clear.hidden = needle === '';
+  if (viewMode === 'heat') updateHeat();
 }
 
 function clearFilter() {
@@ -739,7 +822,7 @@ function setDay(day) {
     button.setAttribute('aria-pressed', String(on));
   });
   applyFilter(ui.search.value);
-  if (activePlace && activePlace.onMap) {
+  if (activePlace && activePlace.onMap && viewMode !== 'heat') {
     activePlace.marker.closePopup();
     activePlace.marker.openPopup();
   }
@@ -897,6 +980,7 @@ function init(data) {
   ui.list.appendChild(fragment);
   ui.count.textContent = places.length + ' lugares · ' + totalPeople + ' oyentes';
   updatePopupPaddings();
+  updateHeat();
   fitHomePlaces(false);
 }
 

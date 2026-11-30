@@ -28,8 +28,11 @@ video, o los muestran todos juntos. El botón del encabezado lleva directo al st
 
 - Mapa oscuro con capa satelital opcional y **botón de modo claro/oscuro** (se recuerda en el
   navegador).
-- Dos modos de visualización: **Agrupados** (clustering por escala) y **Puntos** (cada lugar
-  como marcador individual, sin agrupar). La preferencia se recuerda en el navegador.
+- Tres modos de visualización: **Agrupados** (clustering por escala), **Puntos** (cada lugar
+  como marcador individual, sin agrupar) y **Densidad** (mapa de calor que colorea según la
+  cantidad de oyentes de cada lugar). La preferencia se recuerda en el navegador.
+- El modo **Densidad** respeta el filtro de día y la búsqueda; al elegir un lugar de la lista
+  se vuelve a **Puntos** para abrir su detalle.
 - Buscador tolerante a mayúsculas y acentos, que también busca dentro de usuarios y
   comentarios.
 - Popups con la lista de oyentes y sus comentarios.
@@ -82,7 +85,7 @@ Luego abrir <http://localhost:8000>.
 El workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publica el sitio en
 GitHub Pages con cada push a `main`. La página queda en:
 
-**<https://andonizubimendi.github.io/mapa-inka/>**
+**<https://mikelzubimendi.github.io/Expedicion-Inka-2026/>**
 
 Si hay que reactivarlo: **Settings → Pages → Build and deployment → Source: GitHub Actions**,
 y luego **Actions → Publicar en GitHub Pages → Run workflow**.
@@ -103,8 +106,9 @@ scripts/README.md              Uso y formato del generador
 
 ## Créditos
 
-- [Leaflet](https://leafletjs.com/) y
-  [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster).
+- [Leaflet](https://leafletjs.com/),
+  [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) y
+  [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat).
 - Mapa base de [OpenStreetMap](https://www.openstreetmap.org/copyright), con un filtro CSS para
   el modo oscuro.
 - Imágenes satelitales de [Esri](https://www.esri.com/).

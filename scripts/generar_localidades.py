@@ -71,7 +71,7 @@ DEFAULT_DICTIONARY = SCRIPTS / "diccionario_lugares.json"
 GEOREF_LOCALIDADES = "https://apis.datos.gob.ar/georef/api/localidades?max=5000"
 GEOREF_PROVINCIAS = "https://apis.datos.gob.ar/georef/api/provincias"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
-USER_AGENT = "MapaInka/1.0 (https://github.com/AndoniZubimendi/mapa-inka)"
+USER_AGENT = "MapaInka/1.0 (https://github.com/mikelzubimendi/Expedicion-Inka-2026)"
 
 # ---------------------------------------------------------------------------
 # Normalización y limpieza
