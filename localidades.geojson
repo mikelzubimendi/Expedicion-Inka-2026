@@ -36,11 +36,11 @@
     "video": "https://www.youtube.com/live/CtAJIkQDiyQ",
     "video_id": "CtAJIkQDiyQ",
     "titulo": "Expedición Inka",
-    "generado": "2026-11-28T13:13:16+00:00",
+    "generado": "2026-11-30T22:51:32+00:00",
     "comentarios_analizados": 15239,
     "usuarios_analizados": 4374,
-    "localidades": 427,
-    "oyentes_mapeados": 1622
+    "localidades": 464,
+    "oyentes_mapeados": 1649
   },
   "features": [
     {
@@ -161,6 +161,59 @@
         "coordinates": [
           -58.38845,
           -34.79737
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Aguilares",
+        "Provincia": "Tucumán",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@adelaidaperez8933",
+            "Mensaje": "acompañando desde aguilares Tucuman",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "tengo que ir a conocer esos lugares. vamos Catamarca pueblo de gente buena. Tucuman presente",
+              "no se escucha. mis genios",
+              "Londres. ?",
+              "hay un lugar llamado Belen tambien",
+              "Shinkal cuna de inkas",
+              "nancy solano la mumicipalidad de Londres autiorizo",
+              "aguante el conicet y las universidad publica",
+              "Tucuman presente buen hallazgo"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "acompañando desde aguilares Tucuman",
+                "tengo que ir a conocer esos lugares. vamos Catamarca pueblo de gente buena. Tucuman presente",
+                "no se escucha. mis genios",
+                "Londres. ?",
+                "hay un lugar llamado Belen tambien",
+                "Shinkal cuna de inkas",
+                "nancy solano la mumicipalidad de Londres autiorizo",
+                "aguante el conicet y las universidad publica"
+              ],
+              "Día 2": [
+                "Tucuman presente buen hallazgo"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.61466,
+          -27.43148
         ]
       }
     },
@@ -630,6 +683,92 @@
         "coordinates": [
           -66.31543,
           -27.58302
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Andorra",
+        "Provincia": "",
+        "Pais": "Andorra",
+        "Tipo": "pais",
+        "Oyentes": [
+          {
+            "Usuario": "@aracelifernandez2409",
+            "Mensaje": "Los veo desde Andorra! soy de San Rafael, Mendoza. Tremendo laburo están haciendo!",
+            "Dia": "Día 3",
+            "Comentarios": [
+              "los vemos desde Andorra! Somos de Mendoza",
+              "los vemos desde Andorra!",
+              "vivan ustedes!!!!",
+              "son unos grandes!"
+            ],
+            "Dias": [
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "Los veo desde Andorra! soy de San Rafael, Mendoza. Tremendo laburo están haciendo!",
+                "los vemos desde Andorra! Somos de Mendoza",
+                "los vemos desde Andorra!"
+              ],
+              "Día 4": [
+                "vivan ustedes!!!!",
+                "son unos grandes!"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.60155,
+          42.54624
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Angaco",
+        "Provincia": "San Juan",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@marianelaquevedo2872",
+            "Mensaje": "Hola!!! segundo día viendo y acompañando, desde San Juan, Angaco . Aguante el #CONICET",
+            "Dia": "Día 2",
+            "Comentarios": [
+              "no quiero que se termine",
+              "San Juan Angaco presente!!! Aguante la Universidad pública y gratuita"
+            ],
+            "Dias": [
+              "Día 2",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 2": [
+                "Hola!!! segundo día viendo y acompañando, desde San Juan, Angaco . Aguante el #CONICET"
+              ],
+              "Día 4": [
+                "no quiero que se termine",
+                "San Juan Angaco presente!!! Aguante la Universidad pública y gratuita"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.36667,
+          -31.4
         ]
       }
     },
@@ -1786,6 +1925,39 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Balsa Las Perlas",
+        "Provincia": "Río Negro",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@negrogomeeee",
+            "Mensaje": "saludos desde Balsa las perlas, Rio Negro",
+            "Dia": "Día 1",
+            "Comentarios": [],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "saludos desde Balsa las perlas, Rio Negro"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.1399,
+          -38.98286
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Banda del Río Salí",
         "Provincia": "Tucumán",
         "Pais": "Argentina",
@@ -2009,6 +2181,50 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Barrancas",
+        "Provincia": "Jujuy",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@martinalejo3161",
+            "Mensaje": "Buen dia, saludos desde Barrancas Jujuy",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Buen dia saludos desde Barrancas Puna Jujeña",
+              "Buen dia, saludos desde Barrancas Jujuy"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Buen dia, saludos desde Barrancas Jujuy"
+              ],
+              "Día 2": [
+                "Buen dia saludos desde Barrancas Puna Jujeña"
+              ],
+              "Día 4": [
+                "Buen dia, saludos desde Barrancas Jujuy"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.0914,
+          -23.34201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Barrio Justo José de Urquiza",
         "Provincia": "Entre Ríos",
         "Pais": "Argentina",
@@ -2055,6 +2271,146 @@
         "coordinates": [
           -60.48015,
           -31.77357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Barrio San José",
+        "Provincia": "Corrientes",
+        "Pais": "Argentina",
+        "Tipo": "barrio",
+        "Oyentes": [
+          {
+            "Usuario": "@lyaca1312",
+            "Mensaje": "saludos para el equipo del shincal",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "hablan todos los participantes?",
+              "saludos a milagros",
+              "saludos de la plata",
+              "saludos desde corrientes...barrio san jose",
+              "saludos de city bell",
+              "queremos conocer a todos los integrantes",
+              "quien mili?",
+              "explica para que entienda mi abuela de pergamino",
+              "digan quienes son los qur participan",
+              "quienes son los integrantes",
+              "digan los nombres y su area",
+              "hagan hablar a los que estan excavando",
+              "quiero escuchar las voces de todos",
+              "subi el volumen",
+              "hace eco mejoren el audio",
+              "no tienen un dron para ver desde arriba",
+              "lindo",
+              "hacerla hablar a mili",
+              "que hable mili",
+              "saludos de mocoreta",
+              "cuenten que encontraron",
+              "no pueden meterse ala cancha por eso se filma de lejos",
+              "explica guille tira magia",
+              "5.2 personas",
+              "facil cute como para que entienda mi tía porota de mocoreta",
+              "feriado hoy",
+              "saludos para imp3",
+              "tranqui sin politica,algo hermoso lo que hacen y estan explicando sus técnicas...menos politica y mas pasión",
+              "hoy habla la licenciada milagros?",
+              "saludos desde laguna seca corrientes",
+              "que bien habla milagros",
+              "saludos de corrientes",
+              "yo estoy para hacer el asado cuando vuelvan",
+              "no son periodistas son científicos!",
+              "tremendo",
+              "saludos de laguna seca",
+              "saludos para milagros",
+              "usen protector solar",
+              "tomen agua",
+              "que corto fue",
+              "que rapido paso",
+              "increible",
+              "dejen la camara",
+              "saludos para mili de valen,cami y pedro",
+              "guille le hice el service al auto",
+              "te queremos mike",
+              "vamos todos",
+              "ahora que salude milagros"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "saludos para el equipo del shincal",
+                "hablan todos los participantes?",
+                "saludos a milagros",
+                "saludos de la plata",
+                "saludos desde corrientes...barrio san jose",
+                "saludos de city bell",
+                "queremos conocer a todos los integrantes",
+                "quien mili?",
+                "explica para que entienda mi abuela de pergamino",
+                "digan quienes son los qur participan",
+                "quienes son los integrantes",
+                "digan los nombres y su area",
+                "hagan hablar a los que estan excavando",
+                "quiero escuchar las voces de todos",
+                "subi el volumen",
+                "hace eco mejoren el audio",
+                "no tienen un dron para ver desde arriba",
+                "lindo",
+                "hacerla hablar a mili",
+                "que hable mili",
+                "saludos de mocoreta",
+                "cuenten que encontraron",
+                "no pueden meterse ala cancha por eso se filma de lejos",
+                "explica guille tira magia",
+                "5.2 personas",
+                "facil cute como para que entienda mi tía porota de mocoreta",
+                "feriado hoy",
+                "saludos para imp3",
+                "tranqui sin politica,algo hermoso lo que hacen y estan explicando sus técnicas...menos politica y mas pasión"
+              ],
+              "Día 2": [
+                "hoy habla la licenciada milagros?",
+                "saludos desde laguna seca corrientes",
+                "que bien habla milagros",
+                "saludos de corrientes",
+                "saludos de la plata",
+                "yo estoy para hacer el asado cuando vuelvan",
+                "no son periodistas son científicos!",
+                "tremendo",
+                "saludos de laguna seca",
+                "saludos para milagros",
+                "usen protector solar",
+                "tomen agua",
+                "que corto fue",
+                "que rapido paso",
+                "increible",
+                "dejen la camara"
+              ],
+              "Día 3": [
+                "saludos para mili de valen,cami y pedro"
+              ],
+              "Día 4": [
+                "guille le hice el service al auto",
+                "te queremos mike",
+                "vamos todos",
+                "ahora que salude milagros"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.79457,
+          -27.47882
         ]
       }
     },
@@ -2699,6 +3055,44 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Bolivia",
+        "Provincia": "",
+        "Pais": "Bolivia",
+        "Tipo": "pais",
+        "Oyentes": [
+          {
+            "Usuario": "@martinbuiatti8013",
+            "Mensaje": "yo fui ahí!!!!",
+            "Dia": "Día 4",
+            "Comentarios": [
+              "saludos de Perú manoo",
+              "saludos de Bolivia pe mano"
+            ],
+            "Dias": [
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 4": [
+                "yo fui ahí!!!!",
+                "saludos de Perú manoo",
+                "saludos de Bolivia pe mano"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.58865,
+          -16.29015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Bragado",
         "Provincia": "Buenos Aires",
         "Pais": "Argentina",
@@ -3105,20 +3499,6 @@
             }
           },
           {
-            "Usuario": "@danielburgos2630",
-            "Mensaje": "saludos de buenos aires...soy daniel burgos, mi familia de andalgala. conocimos shincal. aguante el conicet",
-            "Dia": "Día 1",
-            "Comentarios": [],
-            "Dias": [
-              "Día 1"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "saludos de buenos aires...soy daniel burgos, mi familia de andalgala. conocimos shincal. aguante el conicet"
-              ]
-            }
-          },
-          {
             "Usuario": "@titicastioni4541",
             "Mensaje": "Saludos desde Buenos Aires ciudad. Muuuy interesante, no perderé ningún día. Felicitaciones a ustedes y a Azara que lo hace posible. Éxito!!!",
             "Dia": "Día 1",
@@ -3133,7 +3513,7 @@
             }
           }
         ],
-        "Cantidad": 3
+        "Cantidad": 2
       },
       "geometry": {
         "type": "Point",
@@ -3328,6 +3708,45 @@
         "coordinates": [
           -65.97598,
           -26.07304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Cafferata",
+        "Provincia": "Santa Fe",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@victoriaraschetti4336",
+            "Mensaje": "Escuela 539 Cafferata provincia de Santa Fe! somos los alumnos de cuarto grado",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "buen día! somos de la escuela de Cafferata al sur de Santa Fe. Los seguimos desde el primer día!!!"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Escuela 539 Cafferata provincia de Santa Fe! somos los alumnos de cuarto grado"
+              ],
+              "Día 3": [
+                "buen día! somos de la escuela de Cafferata al sur de Santa Fe. Los seguimos desde el primer día!!!"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.08628,
+          -33.43954
         ]
       }
     },
@@ -3589,9 +4008,9 @@
     {
       "type": "Feature",
       "properties": {
-        "Lugar": "Canada",
+        "Lugar": "Canadá",
         "Provincia": "",
-        "Pais": "Canada",
+        "Pais": "Canadá",
         "Tipo": "pais",
         "Oyentes": [
           {
@@ -3619,20 +4038,6 @@
             }
           },
           {
-            "Usuario": "@IvanaCarlaMunini",
-            "Mensaje": "Buen día desde Cañada de Gómez, Santa Fe",
-            "Dia": "Día 3",
-            "Comentarios": [],
-            "Dias": [
-              "Día 3"
-            ],
-            "ComentariosPorDia": {
-              "Día 3": [
-                "Buen día desde Cañada de Gómez, Santa Fe"
-              ]
-            }
-          },
-          {
             "Usuario": "@LuciaAlonsoinvan",
             "Mensaje": "saludos desde Canadá!",
             "Dia": "Día 1",
@@ -3647,7 +4052,7 @@
             }
           }
         ],
-        "Cantidad": 3
+        "Cantidad": 2
       },
       "geometry": {
         "type": "Point",
@@ -3687,6 +4092,44 @@
         "coordinates": [
           -64.52635,
           -30.85687
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Capioví",
+        "Provincia": "Misiones",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@juliaelenacaballero6566",
+            "Mensaje": "estoy mirando desde Misiones Argentina",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Saludos a los científicos. Son unos genios",
+              "Desde Misiones, Capiovi, ciudad navideña"
+            ],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "estoy mirando desde Misiones Argentina",
+                "Saludos a los científicos. Son unos genios",
+                "Desde Misiones, Capiovi, ciudad navideña"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.05732,
+          -26.92827
         ]
       }
     },
@@ -4100,6 +4543,39 @@
         "coordinates": [
           -71.05506,
           -37.87108
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Cañada de Gómez",
+        "Provincia": "Santa Fe",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@IvanaCarlaMunini",
+            "Mensaje": "Buen día desde Cañada de Gómez, Santa Fe",
+            "Dia": "Día 3",
+            "Comentarios": [],
+            "Dias": [
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "Buen día desde Cañada de Gómez, Santa Fe"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.39051,
+          -32.82344
         ]
       }
     },
@@ -7970,6 +8446,39 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Ciudad Autónoma de Buenos Aires",
+        "Provincia": "Ciudad Autónoma de Buenos Aires",
+        "Pais": "Argentina",
+        "Tipo": "region",
+        "Oyentes": [
+          {
+            "Usuario": "@danielburgos2630",
+            "Mensaje": "saludos de buenos aires...soy daniel burgos, mi familia de andalgala. conocimos shincal. aguante el conicet",
+            "Dia": "Día 1",
+            "Comentarios": [],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "saludos de buenos aires...soy daniel burgos, mi familia de andalgala. conocimos shincal. aguante el conicet"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.43562,
+          -34.61612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Ciudad de Buenos Aires",
         "Provincia": "Ciudad Autónoma de Buenos Aires",
         "Pais": "Argentina",
@@ -8236,6 +8745,42 @@
         "coordinates": [
           -74.2973,
           4.5709
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Colonia Las Rosas",
+        "Provincia": "Mendoza",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@carinaortigala",
+            "Mensaje": "desde Mendoza los vemos",
+            "Dia": "Día 3",
+            "Comentarios": [
+              "estamos trabajando en el patio cortando el césped y podando plantas desde Colonia las Rosas Tunuyán Mendoza"
+            ],
+            "Dias": [
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "desde Mendoza los vemos",
+                "estamos trabajando en el patio cortando el césped y podando plantas desde Colonia las Rosas Tunuyán Mendoza"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -69.10178,
+          -33.60443
         ]
       }
     },
@@ -8623,6 +9168,39 @@
         "coordinates": [
           -58.0172,
           -31.39745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Coronel Bogado",
+        "Provincia": "Santa Fe",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@RocioFranco-mb4tx",
+            "Mensaje": "saludos desde Coro el Bogado Sante Fe",
+            "Dia": "Día 1",
+            "Comentarios": [],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "saludos desde Coro el Bogado Sante Fe"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.60286,
+          -33.31563
         ]
       }
     },
@@ -11146,6 +11724,44 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Dina Huapi",
+        "Provincia": "Río Negro",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@patriciaesponda9879",
+            "Mensaje": "de DINA HUAPI!!! PATAGONIA ARGENTINA!!!",
+            "Dia": "Día 3",
+            "Comentarios": [
+              "PREGUNTA; AL TERMINAR TODA LA EXCAVACIÓN, SE RECONSTRUYEN ESOS MUROS EN EL SITIO? QUE NOS PUEDEN DECIR DE ANTES DE LOS INCAS… QUIENES ESTABAN? DATACIÓN DE LAS PRIMERAS POBLACIONES DE LA ZONA?",
+              "Es maravilloso!!! Gracias!!!"
+            ],
+            "Dias": [
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "de DINA HUAPI!!! PATAGONIA ARGENTINA!!!",
+                "PREGUNTA; AL TERMINAR TODA LA EXCAVACIÓN, SE RECONSTRUYEN ESOS MUROS EN EL SITIO? QUE NOS PUEDEN DECIR DE ANTES DE LOS INCAS… QUIENES ESTABAN? DATACIÓN DE LAS PRIMERAS POBLACIONES DE LA ZONA?",
+                "Es maravilloso!!! Gracias!!!"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.1609,
+          -41.07124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Don Torcuato",
         "Provincia": "Buenos Aires",
         "Pais": "Argentina",
@@ -11237,6 +11853,63 @@
         "coordinates": [
           -78.1834,
           -1.8312
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "El Barrial",
+        "Provincia": "Salta",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@JULIETAYanez-kn5ss",
+            "Mensaje": "Julieta desde el Valle Calchaqui",
+            "Dia": "Día 4",
+            "Comentarios": [
+              "Buen dia, desde El Barrial, San Carlos, Salta, presente. Coplera, artesana textil",
+              "que se revele una muyuna, tipina, por favor",
+              "estoy segura que esos caminos no solo eran para transitar, tambien han dejado mensajes en petroglifos en esos trayectos",
+              "podemos ver que en la costa, al pie de los cerros, acompañan diferentes representaciones, aqui en el departamento de san Carlos, Cafayate, se encuentran caravanas de llamitas",
+              "personas con vestimenta distintiva como los gorros de puntas, wari, espirales, huellitas. hace años acompañe a la profe maria Hoyos, lo triste es que estan alli vaya a saber en que estado",
+              "Las ushutas de cuero de llama con trenzado y medias de llama, eran el calzado ideal, ni una espina te pasa y firmes para saltar las rocas y no te resvalas si cruzas rios",
+              "POR FAVOR QUISIERA SUU CONTACTO AQUI REALIZAMOS EL ENCUENTRO TEXTIL Y SERIA IMPORTANTE SE TRANSMITA ESE SABER DE EL KIPU",
+              "SE ENCONTRARON MUYUNAS EN SHINKAL? SOY HILANDERA ME INTERESA CONOCERLAS",
+              "QUE ORDINARIA LA PIEZA QUE NOS ALIMENTA CADA DIA Y NADA ORDINARIO PORQUE LOGRAR QUE LA PASTA SEA LA INDICADA PARA HACER UNA OLLA PARA COCINAR ES UNA MEZCLA ESPECIAL QUE DEBE SABER HACERSE. JE",
+              "MI AGRADECIMIENTO A USTEDES Y A LA COMUNIDAD DE QUIMIVIL A LA CACIQUE DALIA RAMOS, Y ROSITA SON LAS GUARDIANAS Y APERTURA DEL SITIO SAGRADO. Y NUESTRO ANCETROS QUE PERMITEN ESTEMOS TODOS PRESENTES"
+            ],
+            "Dias": [
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "Buen dia, desde El Barrial, San Carlos, Salta, presente. Coplera, artesana textil",
+                "que se revele una muyuna, tipina, por favor",
+                "estoy segura que esos caminos no solo eran para transitar, tambien han dejado mensajes en petroglifos en esos trayectos",
+                "podemos ver que en la costa, al pie de los cerros, acompañan diferentes representaciones, aqui en el departamento de san Carlos, Cafayate, se encuentran caravanas de llamitas",
+                "personas con vestimenta distintiva como los gorros de puntas, wari, espirales, huellitas. hace años acompañe a la profe maria Hoyos, lo triste es que estan alli vaya a saber en que estado",
+                "Las ushutas de cuero de llama con trenzado y medias de llama, eran el calzado ideal, ni una espina te pasa y firmes para saltar las rocas y no te resvalas si cruzas rios"
+              ],
+              "Día 4": [
+                "Julieta desde el Valle Calchaqui",
+                "POR FAVOR QUISIERA SUU CONTACTO AQUI REALIZAMOS EL ENCUENTRO TEXTIL Y SERIA IMPORTANTE SE TRANSMITA ESE SABER DE EL KIPU",
+                "SE ENCONTRARON MUYUNAS EN SHINKAL? SOY HILANDERA ME INTERESA CONOCERLAS",
+                "QUE ORDINARIA LA PIEZA QUE NOS ALIMENTA CADA DIA Y NADA ORDINARIO PORQUE LOGRAR QUE LA PASTA SEA LA INDICADA PARA HACER UNA OLLA PARA COCINAR ES UNA MEZCLA ESPECIAL QUE DEBE SABER HACERSE. JE",
+                "MI AGRADECIMIENTO A USTEDES Y A LA COMUNIDAD DE QUIMIVIL A LA CACIQUE DALIA RAMOS, Y ROSITA SON LAS GUARDIANAS Y APERTURA DEL SITIO SAGRADO. Y NUESTRO ANCETROS QUE PERMITEN ESTEMOS TODOS PRESENTES"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.94718,
+          -25.92044
         ]
       }
     },
@@ -11480,6 +12153,61 @@
         "coordinates": [
           -58.17385,
           -34.88483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "El Pichao",
+        "Provincia": "Tucumán",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@liendrorr",
+            "Mensaje": "gracias totales lo estoy mirando desde El PICHAO TUCUMÁN",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "la remera ya ,NO SE PUEDE AMAR LO QUE NO SE CONOCE",
+              "RESISTENCIA INDIGENA !!!!",
+              "saludos desde El PICHAO TUCUMÁN el paraíso escondido",
+              "por favor no respondan los mensajes mala onda , saludos a todos ustedes y se los espera en El PICHAO TUCUMÁN en nuestro sitió arqueológico EL CÓNDOR HUASI, SALUDOS A TODOS",
+              "muy buenos días saludos desde El PICHAO TUCUMÁN dónde se encuentra el Sitio arqueológico El Cóndor Huasi",
+              "gracias totales desde El PICHAO TUCUMÁN"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "gracias totales lo estoy mirando desde El PICHAO TUCUMÁN",
+                "la remera ya ,NO SE PUEDE AMAR LO QUE NO SE CONOCE",
+                "RESISTENCIA INDIGENA !!!!"
+              ],
+              "Día 2": [
+                "saludos desde El PICHAO TUCUMÁN el paraíso escondido",
+                "por favor no respondan los mensajes mala onda , saludos a todos ustedes y se los espera en El PICHAO TUCUMÁN en nuestro sitió arqueológico EL CÓNDOR HUASI, SALUDOS A TODOS"
+              ],
+              "Día 3": [
+                "muy buenos días saludos desde El PICHAO TUCUMÁN dónde se encuentra el Sitio arqueológico El Cóndor Huasi"
+              ],
+              "Día 4": [
+                "gracias totales desde El PICHAO TUCUMÁN"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.0295,
+          -26.3565
         ]
       }
     },
@@ -11842,44 +12570,6 @@
         "Tipo": "localidad",
         "Oyentes": [
           {
-            "Usuario": "@JULIETAYanez-kn5ss",
-            "Mensaje": "Julieta desde el Valle Calchaqui",
-            "Dia": "Día 4",
-            "Comentarios": [
-              "Buen dia, desde El Barrial, San Carlos, Salta, presente. Coplera, artesana textil",
-              "que se revele una muyuna, tipina, por favor",
-              "estoy segura que esos caminos no solo eran para transitar, tambien han dejado mensajes en petroglifos en esos trayectos",
-              "podemos ver que en la costa, al pie de los cerros, acompañan diferentes representaciones, aqui en el departamento de san Carlos, Cafayate, se encuentran caravanas de llamitas",
-              "personas con vestimenta distintiva como los gorros de puntas, wari, espirales, huellitas. hace años acompañe a la profe maria Hoyos, lo triste es que estan alli vaya a saber en que estado",
-              "Las ushutas de cuero de llama con trenzado y medias de llama, eran el calzado ideal, ni una espina te pasa y firmes para saltar las rocas y no te resvalas si cruzas rios",
-              "POR FAVOR QUISIERA SUU CONTACTO AQUI REALIZAMOS EL ENCUENTRO TEXTIL Y SERIA IMPORTANTE SE TRANSMITA ESE SABER DE EL KIPU",
-              "SE ENCONTRARON MUYUNAS EN SHINKAL? SOY HILANDERA ME INTERESA CONOCERLAS",
-              "QUE ORDINARIA LA PIEZA QUE NOS ALIMENTA CADA DIA Y NADA ORDINARIO PORQUE LOGRAR QUE LA PASTA SEA LA INDICADA PARA HACER UNA OLLA PARA COCINAR ES UNA MEZCLA ESPECIAL QUE DEBE SABER HACERSE. JE",
-              "MI AGRADECIMIENTO A USTEDES Y A LA COMUNIDAD DE QUIMIVIL A LA CACIQUE DALIA RAMOS, Y ROSITA SON LAS GUARDIANAS Y APERTURA DEL SITIO SAGRADO. Y NUESTRO ANCETROS QUE PERMITEN ESTEMOS TODOS PRESENTES"
-            ],
-            "Dias": [
-              "Día 3",
-              "Día 4"
-            ],
-            "ComentariosPorDia": {
-              "Día 3": [
-                "Buen dia, desde El Barrial, San Carlos, Salta, presente. Coplera, artesana textil",
-                "que se revele una muyuna, tipina, por favor",
-                "estoy segura que esos caminos no solo eran para transitar, tambien han dejado mensajes en petroglifos en esos trayectos",
-                "podemos ver que en la costa, al pie de los cerros, acompañan diferentes representaciones, aqui en el departamento de san Carlos, Cafayate, se encuentran caravanas de llamitas",
-                "personas con vestimenta distintiva como los gorros de puntas, wari, espirales, huellitas. hace años acompañe a la profe maria Hoyos, lo triste es que estan alli vaya a saber en que estado",
-                "Las ushutas de cuero de llama con trenzado y medias de llama, eran el calzado ideal, ni una espina te pasa y firmes para saltar las rocas y no te resvalas si cruzas rios"
-              ],
-              "Día 4": [
-                "Julieta desde el Valle Calchaqui",
-                "POR FAVOR QUISIERA SUU CONTACTO AQUI REALIZAMOS EL ENCUENTRO TEXTIL Y SERIA IMPORTANTE SE TRANSMITA ESE SABER DE EL KIPU",
-                "SE ENCONTRARON MUYUNAS EN SHINKAL? SOY HILANDERA ME INTERESA CONOCERLAS",
-                "QUE ORDINARIA LA PIEZA QUE NOS ALIMENTA CADA DIA Y NADA ORDINARIO PORQUE LOGRAR QUE LA PASTA SEA LA INDICADA PARA HACER UNA OLLA PARA COCINAR ES UNA MEZCLA ESPECIAL QUE DEBE SABER HACERSE. JE",
-                "MI AGRADECIMIENTO A USTEDES Y A LA COMUNIDAD DE QUIMIVIL A LA CACIQUE DALIA RAMOS, Y ROSITA SON LAS GUARDIANAS Y APERTURA DEL SITIO SAGRADO. Y NUESTRO ANCETROS QUE PERMITEN ESTEMOS TODOS PRESENTES"
-              ]
-            }
-          },
-          {
             "Usuario": "@mariainesreverdito6519",
             "Mensaje": "como es el apellido de Dario? un gusto escucharlo desde el valle Yokavil, haciendo cerámica",
             "Dia": "Día 2",
@@ -11894,7 +12584,7 @@
             }
           }
         ],
-        "Cantidad": 2
+        "Cantidad": 1
       },
       "geometry": {
         "type": "Point",
@@ -13509,6 +14199,44 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Gotemburgo",
+        "Provincia": "Västra Götaland",
+        "Pais": "Suecia",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@raulcarrizo1763",
+            "Mensaje": "Saludos desde SUECIA!",
+            "Dia": "Día 3",
+            "Comentarios": [
+              "Aguante el CONICET y la universidad publica!!!!",
+              "Gotemburgo, SUECIA"
+            ],
+            "Dias": [
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "Saludos desde SUECIA!",
+                "Aguante el CONICET y la universidad publica!!!!",
+                "Gotemburgo, SUECIA"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.97456,
+          57.70887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Goya",
         "Provincia": "Corrientes",
         "Pais": "Argentina",
@@ -14763,6 +15491,45 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Jáchal",
+        "Provincia": "San Juan",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@martinatencio2668",
+            "Mensaje": "Esperando... (Jáchal) Prov de San Juan",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Jáchal - San Juan"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Esperando... (Jáchal) Prov de San Juan"
+              ],
+              "Día 3": [
+                "Jáchal - San Juan"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.74646,
+          -30.24175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Kloten",
         "Provincia": "Zúrich",
         "Pais": "Suiza",
@@ -14790,6 +15557,67 @@
         "coordinates": [
           8.58615,
           47.45251
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "La Banda",
+        "Provincia": "Santiago del Estero",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@HectorArielLedesmaGuaraz",
+            "Mensaje": "hola buen dia soy ariel ledesma de santiago del estero, el recinto excavado es de la gente nativa? del shincal? o reciento inka",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "las rocas del recinto no se notan que estén canteadas",
+              "cuando pasan la palita, como saben que no estan dañando la estatigrafia",
+              "se encontró hasta ahora ceramica averías?",
+              "buenisimo",
+              "hola buen dia de la banda santiago del estero, van a publicar cuando termine la excavación?",
+              "muy bueno el modelo 3 d para ver las piezas",
+              "buen dia",
+              "cuantos días mas van a seguir excavando",
+              "como se llama al horizonte donde aparecen la mayoría de las cosas"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "hola buen dia soy ariel ledesma de santiago del estero, el recinto excavado es de la gente nativa? del shincal? o reciento inka",
+                "las rocas del recinto no se notan que estén canteadas"
+              ],
+              "Día 2": [
+                "cuando pasan la palita, como saben que no estan dañando la estatigrafia",
+                "se encontró hasta ahora ceramica averías?",
+                "buenisimo"
+              ],
+              "Día 3": [
+                "hola buen dia de la banda santiago del estero, van a publicar cuando termine la excavación?",
+                "muy bueno el modelo 3 d para ver las piezas"
+              ],
+              "Día 4": [
+                "buen dia",
+                "cuantos días mas van a seguir excavando",
+                "como se llama al horizonte donde aparecen la mayoría de las cosas"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.24336,
+          -27.73065
         ]
       }
     },
@@ -15853,6 +16681,39 @@
         "coordinates": [
           -65.44764,
           -37.13507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "La Paz",
+        "Provincia": "Entre Ríos",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@edithfaviere6665",
+            "Mensaje": "Soy Edith de la ciudad de La Paz, Entre Ríos",
+            "Dia": "Día 1",
+            "Comentarios": [],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Soy Edith de la ciudad de La Paz, Entre Ríos"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -59.6443,
+          -30.74048
         ]
       }
     },
@@ -19385,6 +20246,54 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "La Sirena",
+        "Provincia": "San Luis",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@Marceloogarcia61",
+            "Mensaje": "¡Buen día!",
+            "Dia": "Día 2",
+            "Comentarios": [
+              "Estamos mirando desde la Escuela 378 de La Sirena, provincia de San Luis con los alumnos de prumaria",
+              "Como sugerencia sería muy bueno la colocación de mesas en donde se pueda exponer lo encontrado desde las 13:00 horas de hoy hasta las 12:59 de mañana, o sea lo encontrado durante las 24 horas",
+              "Continuamos firmes desde la Escuela 378 de La Sirena, provincia de San Luis. Saluditos de Antonio, Esteban, Jasmín, Bruno, José Luis, Sebastián y el dire Marcelo. Sumamente interesantes los hallazgos",
+              "Escuela 378 de La Sirena, provincia de San Luis presente.Fabuloso lo que pudimos observar y sobre todo, aprender"
+            ],
+            "Dias": [
+              "Día 2",
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 2": [
+                "¡Buen día!",
+                "Estamos mirando desde la Escuela 378 de La Sirena, provincia de San Luis con los alumnos de prumaria",
+                "Como sugerencia sería muy bueno la colocación de mesas en donde se pueda exponer lo encontrado desde las 13:00 horas de hoy hasta las 12:59 de mañana, o sea lo encontrado durante las 24 horas"
+              ],
+              "Día 3": [
+                "Continuamos firmes desde la Escuela 378 de La Sirena, provincia de San Luis. Saluditos de Antonio, Esteban, Jasmín, Bruno, José Luis, Sebastián y el dire Marcelo. Sumamente interesantes los hallazgos"
+              ],
+              "Día 4": [
+                "Escuela 378 de La Sirena, provincia de San Luis presente.Fabuloso lo que pudimos observar y sobre todo, aprender"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.82225,
+          -31.94429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Lago Matiro",
         "Provincia": "Calabria",
         "Pais": "Italia",
@@ -19536,6 +20445,146 @@
         "coordinates": [
           -60.65992,
           -31.30736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Laguna Seca",
+        "Provincia": "Corrientes",
+        "Pais": "Argentina",
+        "Tipo": "barrio",
+        "Oyentes": [
+          {
+            "Usuario": "@lyaca1312",
+            "Mensaje": "saludos para el equipo del shincal",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "hablan todos los participantes?",
+              "saludos a milagros",
+              "saludos de la plata",
+              "saludos desde corrientes...barrio san jose",
+              "saludos de city bell",
+              "queremos conocer a todos los integrantes",
+              "quien mili?",
+              "explica para que entienda mi abuela de pergamino",
+              "digan quienes son los qur participan",
+              "quienes son los integrantes",
+              "digan los nombres y su area",
+              "hagan hablar a los que estan excavando",
+              "quiero escuchar las voces de todos",
+              "subi el volumen",
+              "hace eco mejoren el audio",
+              "no tienen un dron para ver desde arriba",
+              "lindo",
+              "hacerla hablar a mili",
+              "que hable mili",
+              "saludos de mocoreta",
+              "cuenten que encontraron",
+              "no pueden meterse ala cancha por eso se filma de lejos",
+              "explica guille tira magia",
+              "5.2 personas",
+              "facil cute como para que entienda mi tía porota de mocoreta",
+              "feriado hoy",
+              "saludos para imp3",
+              "tranqui sin politica,algo hermoso lo que hacen y estan explicando sus técnicas...menos politica y mas pasión",
+              "hoy habla la licenciada milagros?",
+              "saludos desde laguna seca corrientes",
+              "que bien habla milagros",
+              "saludos de corrientes",
+              "yo estoy para hacer el asado cuando vuelvan",
+              "no son periodistas son científicos!",
+              "tremendo",
+              "saludos de laguna seca",
+              "saludos para milagros",
+              "usen protector solar",
+              "tomen agua",
+              "que corto fue",
+              "que rapido paso",
+              "increible",
+              "dejen la camara",
+              "saludos para mili de valen,cami y pedro",
+              "guille le hice el service al auto",
+              "te queremos mike",
+              "vamos todos",
+              "ahora que salude milagros"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "saludos para el equipo del shincal",
+                "hablan todos los participantes?",
+                "saludos a milagros",
+                "saludos de la plata",
+                "saludos desde corrientes...barrio san jose",
+                "saludos de city bell",
+                "queremos conocer a todos los integrantes",
+                "quien mili?",
+                "explica para que entienda mi abuela de pergamino",
+                "digan quienes son los qur participan",
+                "quienes son los integrantes",
+                "digan los nombres y su area",
+                "hagan hablar a los que estan excavando",
+                "quiero escuchar las voces de todos",
+                "subi el volumen",
+                "hace eco mejoren el audio",
+                "no tienen un dron para ver desde arriba",
+                "lindo",
+                "hacerla hablar a mili",
+                "que hable mili",
+                "saludos de mocoreta",
+                "cuenten que encontraron",
+                "no pueden meterse ala cancha por eso se filma de lejos",
+                "explica guille tira magia",
+                "5.2 personas",
+                "facil cute como para que entienda mi tía porota de mocoreta",
+                "feriado hoy",
+                "saludos para imp3",
+                "tranqui sin politica,algo hermoso lo que hacen y estan explicando sus técnicas...menos politica y mas pasión"
+              ],
+              "Día 2": [
+                "hoy habla la licenciada milagros?",
+                "saludos desde laguna seca corrientes",
+                "que bien habla milagros",
+                "saludos de corrientes",
+                "saludos de la plata",
+                "yo estoy para hacer el asado cuando vuelvan",
+                "no son periodistas son científicos!",
+                "tremendo",
+                "saludos de laguna seca",
+                "saludos para milagros",
+                "usen protector solar",
+                "tomen agua",
+                "que corto fue",
+                "que rapido paso",
+                "increible",
+                "dejen la camara"
+              ],
+              "Día 3": [
+                "saludos para mili de valen,cami y pedro"
+              ],
+              "Día 4": [
+                "guille le hice el service al auto",
+                "te queremos mike",
+                "vamos todos",
+                "ahora que salude milagros"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.80097,
+          -27.49341
         ]
       }
     },
@@ -19721,7 +20770,7 @@
         "Tipo": "localidad",
         "Oyentes": [
           {
-            "Usuario": "@lia-oxalis",
+            "Usuario": "@letyidahiaguale6049",
             "Mensaje": "saludos desde Las Heras Santa Cruz!!! cuándo vienen por acá??",
             "Dia": "Día 2",
             "Comentarios": [
@@ -19951,39 +21000,6 @@
     {
       "type": "Feature",
       "properties": {
-        "Lugar": "Las Perlas",
-        "Provincia": "Río Negro",
-        "Pais": "Argentina",
-        "Tipo": "localidad",
-        "Oyentes": [
-          {
-            "Usuario": "@negrogomeeee",
-            "Mensaje": "saludos desde Balsa las perlas, Rio Negro",
-            "Dia": "Día 1",
-            "Comentarios": [],
-            "Dias": [
-              "Día 1"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "saludos desde Balsa las perlas, Rio Negro"
-              ]
-            }
-          }
-        ],
-        "Cantidad": 1
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -68.1389,
-          -38.9869
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "Lugar": "Las Tapias",
         "Provincia": "Córdoba",
         "Pais": "Argentina",
@@ -20200,7 +21216,7 @@
     {
       "type": "Feature",
       "properties": {
-        "Lugar": "Ledesma",
+        "Lugar": "Libertador General San Martín",
         "Provincia": "Jujuy",
         "Pais": "Argentina",
         "Tipo": "localidad",
@@ -20261,8 +21277,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -64.79115,
-          -23.83067
+          -64.79286,
+          -23.81521
         ]
       }
     },
@@ -21654,6 +22670,39 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Manchester",
+        "Provincia": "Inglaterra",
+        "Pais": "Reino Unido",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@Hustle_Hackers",
+            "Mensaje": "Siguiendo de Manchester, Inglaterra! UCkszU2WH9gy1mb0dV-11UJg/G8AfY6yWGuKuhL0PlbiA2AE",
+            "Dia": "Día 3",
+            "Comentarios": [],
+            "Dias": [
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "Siguiendo de Manchester, Inglaterra! UCkszU2WH9gy1mb0dV-11UJg/G8AfY6yWGuKuhL0PlbiA2AE"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.24263,
+          53.48076
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Mar de Ajó",
         "Provincia": "Buenos Aires",
         "Pais": "Argentina",
@@ -22628,6 +23677,35 @@
             }
           },
           {
+            "Usuario": "@presi2047",
+            "Mensaje": "saludos desre Mardel",
+            "Dia": "Día 2",
+            "Comentarios": [
+              "el tumulto del fondo es natural o artificial?",
+              "los incas que tipo de edificación urbana tenian? el tipico plano hipodamico o uno propio?",
+              "tenían un cardo/decumano?",
+              "cómo eran los enterramientos?",
+              "permitan las donaciones",
+              "activen las donaciones",
+              "pregunta para dario, el decaimiento del sitio se débio a destrucción violenta o con el paso del tiempo se fue abandonando?"
+            ],
+            "Dias": [
+              "Día 2"
+            ],
+            "ComentariosPorDia": {
+              "Día 2": [
+                "saludos desre Mardel",
+                "el tumulto del fondo es natural o artificial?",
+                "los incas que tipo de edificación urbana tenian? el tipico plano hipodamico o uno propio?",
+                "tenían un cardo/decumano?",
+                "cómo eran los enterramientos?",
+                "permitan las donaciones",
+                "activen las donaciones",
+                "pregunta para dario, el decaimiento del sitio se débio a destrucción violenta o con el paso del tiempo se fue abandonando?"
+              ]
+            }
+          },
+          {
             "Usuario": "@roxysplash3605",
             "Mensaje": "SALUDOS DESDE MARDEL, VIENDOLOS CON LA PROFE PALOMA DE FINES",
             "Dia": "Día 3",
@@ -22676,35 +23754,6 @@
                 "Se encuentra algún paleontólogo en la expedición?",
                 "Se encuentra algún Paleontólogo en la expedición?. Saludos desde Fines",
                 "Se encuentra algún Paleontólogo en la expedición?"
-              ]
-            }
-          },
-          {
-            "Usuario": "@san_fjl",
-            "Mensaje": "saludos desre Mardel",
-            "Dia": "Día 2",
-            "Comentarios": [
-              "el tumulto del fondo es natural o artificial?",
-              "los incas que tipo de edificación urbana tenian? el tipico plano hipodamico o uno propio?",
-              "tenían un cardo/decumano?",
-              "cómo eran los enterramientos?",
-              "permitan las donaciones",
-              "activen las donaciones",
-              "pregunta para dario, el decaimiento del sitio se débio a destrucción violenta o con el paso del tiempo se fue abandonando?"
-            ],
-            "Dias": [
-              "Día 2"
-            ],
-            "ComentariosPorDia": {
-              "Día 2": [
-                "saludos desre Mardel",
-                "el tumulto del fondo es natural o artificial?",
-                "los incas que tipo de edificación urbana tenian? el tipico plano hipodamico o uno propio?",
-                "tenían un cardo/decumano?",
-                "cómo eran los enterramientos?",
-                "permitan las donaciones",
-                "activen las donaciones",
-                "pregunta para dario, el decaimiento del sitio se débio a destrucción violenta o con el paso del tiempo se fue abandonando?"
               ]
             }
           },
@@ -23004,23 +24053,6 @@
             "ComentariosPorDia": {
               "Día 1": [
                 "saludos desde Mendoza"
-              ]
-            }
-          },
-          {
-            "Usuario": "@carinaortigala",
-            "Mensaje": "desde Mendoza los vemos",
-            "Dia": "Día 3",
-            "Comentarios": [
-              "estamos trabajando en el patio cortando el césped y podando plantas desde Colonia las Rosas Tunuyán Mendoza"
-            ],
-            "Dias": [
-              "Día 3"
-            ],
-            "ComentariosPorDia": {
-              "Día 3": [
-                "desde Mendoza los vemos",
-                "estamos trabajando en el patio cortando el césped y podando plantas desde Colonia las Rosas Tunuyán Mendoza"
               ]
             }
           },
@@ -23842,7 +24874,7 @@
             }
           }
         ],
-        "Cantidad": 35
+        "Cantidad": 34
       },
       "geometry": {
         "type": "Point",
@@ -24173,100 +25205,6 @@
     {
       "type": "Feature",
       "properties": {
-        "Lugar": "Mexico",
-        "Provincia": "",
-        "Pais": "Mexico",
-        "Tipo": "pais",
-        "Oyentes": [
-          {
-            "Usuario": "@anabelamartinez4962",
-            "Mensaje": "Saludos desde México chicos!",
-            "Dia": "Día 1",
-            "Comentarios": [
-              "Amando el tatuaje del cucharin je"
-            ],
-            "Dias": [
-              "Día 1"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "Saludos desde México chicos!",
-                "Amando el tatuaje del cucharin je"
-              ]
-            }
-          },
-          {
-            "Usuario": "@argenisvazquezvargas4508",
-            "Mensaje": "Saluditos desde México, los escucho mientras trabajo.}",
-            "Dia": "Día 1",
-            "Comentarios": [
-              "Más financiamiento para universidades públicas!",
-              "uy yo quiero ver lo del LiDAR",
-              "muchas gracias",
-              "hubiera querido tenerlos todo el día"
-            ],
-            "Dias": [
-              "Día 1"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "Saluditos desde México, los escucho mientras trabajo.}",
-                "Más financiamiento para universidades públicas!",
-                "uy yo quiero ver lo del LiDAR",
-                "muchas gracias",
-                "hubiera querido tenerlos todo el día"
-              ]
-            }
-          },
-          {
-            "Usuario": "@bryanestrada1810",
-            "Mensaje": "saludos desde México",
-            "Dia": "Día 3",
-            "Comentarios": [
-              "Hola saludos, soy arqueólogo mexicano y es increíble poder ver su trabajo en Argentina y aprender un montón sobre los contextos que estudian",
-              "5",
-              "Saludos el proyecto acepta voluntarios o arqueologos de otros países, para colaborar en su temporada de campo?"
-            ],
-            "Dias": [
-              "Día 3"
-            ],
-            "ComentariosPorDia": {
-              "Día 3": [
-                "saludos desde México",
-                "Hola saludos, soy arqueólogo mexicano y es increíble poder ver su trabajo en Argentina y aprender un montón sobre los contextos que estudian",
-                "5",
-                "Saludos el proyecto acepta voluntarios o arqueologos de otros países, para colaborar en su temporada de campo?"
-              ]
-            }
-          },
-          {
-            "Usuario": "@dianaweisburd",
-            "Mensaje": "saludos desde México",
-            "Dia": "Día 1",
-            "Comentarios": [],
-            "Dias": [
-              "Día 1"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "saludos desde México"
-              ]
-            }
-          }
-        ],
-        "Cantidad": 4
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -102.5528,
-          23.6345
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "Lugar": "Michoacán",
         "Provincia": "Michoacán",
         "Pais": "México",
@@ -24468,35 +25406,6 @@
             }
           },
           {
-            "Usuario": "@ecoalmaviajera",
-            "Mensaje": "hola!!! reserva privada Ecoalmaviajera desde Misiones! Puerto Piray!",
-            "Dia": "Día 2",
-            "Comentarios": [
-              "Reserva Ecoalmaviajera de Misiones!",
-              "no se escucha bien el audio",
-              "el audio muy bajo",
-              "Muchas gracias por esta transmisión QUE SE REPITA!!!"
-            ],
-            "Dias": [
-              "Día 1",
-              "Día 2",
-              "Día 4"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "Reserva Ecoalmaviajera de Misiones!",
-                "no se escucha bien el audio",
-                "el audio muy bajo"
-              ],
-              "Día 2": [
-                "hola!!! reserva privada Ecoalmaviajera desde Misiones! Puerto Piray!"
-              ],
-              "Día 4": [
-                "Muchas gracias por esta transmisión QUE SE REPITA!!!"
-              ]
-            }
-          },
-          {
             "Usuario": "@eglaegabus8154",
             "Mensaje": "aca desde Misiones!!!!!",
             "Dia": "Día 2",
@@ -24545,25 +25454,6 @@
             }
           },
           {
-            "Usuario": "@juliaelenacaballero6566",
-            "Mensaje": "estoy mirando desde Misiones Argentina",
-            "Dia": "Día 1",
-            "Comentarios": [
-              "Saludos a los científicos. Son unos genios",
-              "Desde Misiones, Capiovi, ciudad navideña"
-            ],
-            "Dias": [
-              "Día 1"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "estoy mirando desde Misiones Argentina",
-                "Saludos a los científicos. Son unos genios",
-                "Desde Misiones, Capiovi, ciudad navideña"
-              ]
-            }
-          },
-          {
             "Usuario": "@julian007oso",
             "Mensaje": "saludos desde MISIONES",
             "Dia": "Día 1",
@@ -24606,7 +25496,7 @@
             }
           }
         ],
-        "Cantidad": 12
+        "Cantidad": 10
       },
       "geometry": {
         "type": "Point",
@@ -24691,6 +25581,45 @@
         "coordinates": [
           -57.97536,
           -30.61668
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Monte Caseros",
+        "Provincia": "Corrientes",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@rosataborda1031",
+            "Mensaje": "saludos a todos y todas, desde Corrientes, Monte Caseros. Éxitos para el día de hoyUCkszU2WH9gy1mb0dV-11UJg/ssIfY7OFG5OykQOpn4CQCw",
+            "Dia": "Día 3",
+            "Comentarios": [
+              "Espectacularrr!!!! todooo... saludos desde Corrientes"
+            ],
+            "Dias": [
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "saludos a todos y todas, desde Corrientes, Monte Caseros. Éxitos para el día de hoyUCkszU2WH9gy1mb0dV-11UJg/ssIfY7OFG5OykQOpn4CQCw"
+              ],
+              "Día 4": [
+                "Espectacularrr!!!! todooo... saludos desde Corrientes"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -57.62948,
+          -30.24942
         ]
       }
     },
@@ -25802,6 +26731,100 @@
         "coordinates": [
           -58.62186,
           -34.64746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "México",
+        "Provincia": "",
+        "Pais": "México",
+        "Tipo": "pais",
+        "Oyentes": [
+          {
+            "Usuario": "@anabelamartinez4962",
+            "Mensaje": "Saludos desde México chicos!",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Amando el tatuaje del cucharin je"
+            ],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Saludos desde México chicos!",
+                "Amando el tatuaje del cucharin je"
+              ]
+            }
+          },
+          {
+            "Usuario": "@argenisvazquezvargas4508",
+            "Mensaje": "Saluditos desde México, los escucho mientras trabajo.}",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Más financiamiento para universidades públicas!",
+              "uy yo quiero ver lo del LiDAR",
+              "muchas gracias",
+              "hubiera querido tenerlos todo el día"
+            ],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Saluditos desde México, los escucho mientras trabajo.}",
+                "Más financiamiento para universidades públicas!",
+                "uy yo quiero ver lo del LiDAR",
+                "muchas gracias",
+                "hubiera querido tenerlos todo el día"
+              ]
+            }
+          },
+          {
+            "Usuario": "@bryanestrada1810",
+            "Mensaje": "saludos desde México",
+            "Dia": "Día 3",
+            "Comentarios": [
+              "Hola saludos, soy arqueólogo mexicano y es increíble poder ver su trabajo en Argentina y aprender un montón sobre los contextos que estudian",
+              "5",
+              "Saludos el proyecto acepta voluntarios o arqueologos de otros países, para colaborar en su temporada de campo?"
+            ],
+            "Dias": [
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "saludos desde México",
+                "Hola saludos, soy arqueólogo mexicano y es increíble poder ver su trabajo en Argentina y aprender un montón sobre los contextos que estudian",
+                "5",
+                "Saludos el proyecto acepta voluntarios o arqueologos de otros países, para colaborar en su temporada de campo?"
+              ]
+            }
+          },
+          {
+            "Usuario": "@dianaweisburd",
+            "Mensaje": "saludos desde México",
+            "Dia": "Día 1",
+            "Comentarios": [],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "saludos desde México"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.5528,
+          23.6345
         ]
       }
     },
@@ -28496,6 +29519,45 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Pueblo Liebig",
+        "Provincia": "Entre Ríos",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@TurismoPuebloLiebig",
+            "Mensaje": "Buenos días, saludos y todos los éxitos les mandamos desde Turismo Pueblo Liebig, provincia de Entre Ríos",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Cómo podemos ver todo lo que han encontrado?"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Buenos días, saludos y todos los éxitos les mandamos desde Turismo Pueblo Liebig, provincia de Entre Ríos"
+              ],
+              "Día 4": [
+                "Cómo podemos ver todo lo que han encontrado?"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.19287,
+          -32.15502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Puerto Deseado",
         "Provincia": "Santa Cruz",
         "Pais": "Argentina",
@@ -28865,6 +29927,54 @@
         "coordinates": [
           -65.03668,
           -42.76728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Puerto Piray",
+        "Provincia": "Misiones",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@ecoalmaviajera",
+            "Mensaje": "hola!!! reserva privada Ecoalmaviajera desde Misiones! Puerto Piray!",
+            "Dia": "Día 2",
+            "Comentarios": [
+              "Reserva Ecoalmaviajera de Misiones!",
+              "no se escucha bien el audio",
+              "el audio muy bajo",
+              "Muchas gracias por esta transmisión QUE SE REPITA!!!"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Reserva Ecoalmaviajera de Misiones!",
+                "no se escucha bien el audio",
+                "el audio muy bajo"
+              ],
+              "Día 2": [
+                "hola!!! reserva privada Ecoalmaviajera desde Misiones! Puerto Piray!"
+              ],
+              "Día 4": [
+                "Muchas gracias por esta transmisión QUE SE REPITA!!!"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.71803,
+          -26.46734
         ]
       }
     },
@@ -31620,26 +32730,9 @@
                 "los estoy viendo desde el primer día, felicitaciones por lo q hacen , un gran saludo para mi amigo, Dario iturriza, los veo desde Río Negro"
               ]
             }
-          },
-          {
-            "Usuario": "@SuperMariclari",
-            "Mensaje": "saludos desde Rio Negro, San Antonio Oeste. Gracias por la propuesta",
-            "Dia": "Día 1",
-            "Comentarios": [
-              "UCkszU2WH9gy1mb0dV-11UJg/hands-yellow-heart-red"
-            ],
-            "Dias": [
-              "Día 1"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "saludos desde Rio Negro, San Antonio Oeste. Gracias por la propuesta",
-                "UCkszU2WH9gy1mb0dV-11UJg/hands-yellow-heart-red"
-              ]
-            }
           }
         ],
-        "Cantidad": 6
+        "Cantidad": 5
       },
       "geometry": {
         "type": "Point",
@@ -32672,6 +33765,42 @@
         "coordinates": [
           -64.52781,
           -31.48279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "San Antonio Oeste",
+        "Provincia": "Río Negro",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@SuperMariclari",
+            "Mensaje": "saludos desde Rio Negro, San Antonio Oeste. Gracias por la propuesta",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "UCkszU2WH9gy1mb0dV-11UJg/hands-yellow-heart-red"
+            ],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "saludos desde Rio Negro, San Antonio Oeste. Gracias por la propuesta",
+                "UCkszU2WH9gy1mb0dV-11UJg/hands-yellow-heart-red"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.93897,
+          -40.73013
         ]
       }
     },
@@ -34294,23 +35423,6 @@
             }
           },
           {
-            "Usuario": "@LaMaga_LP",
-            "Mensaje": "éxitos!! acá siguiéndole desde Catamarca!!",
-            "Dia": "Día 1",
-            "Comentarios": [
-              "Felicitaciones!!!"
-            ],
-            "Dias": [
-              "Día 1"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "éxitos!! acá siguiéndole desde Catamarca!!",
-                "Felicitaciones!!!"
-              ]
-            }
-          },
-          {
             "Usuario": "@lichhhhhhh",
             "Mensaje": "hace calorsito en catamarca no? saludos desde catamarca JDASJDAS",
             "Dia": "Día 2",
@@ -34918,6 +36030,23 @@
             }
           },
           {
+            "Usuario": "@MarinaPinasco",
+            "Mensaje": "éxitos!! acá siguiéndole desde Catamarca!!",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Felicitaciones!!!"
+            ],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "éxitos!! acá siguiéndole desde Catamarca!!",
+                "Felicitaciones!!!"
+              ]
+            }
+          },
+          {
             "Usuario": "@martinadolfogomezcisternas2379",
             "Mensaje": "saludos desde Catamarca Capital!!! Catamarca arqueologico por naturaleza!",
             "Dia": "Día 1",
@@ -35461,6 +36590,20 @@
             }
           },
           {
+            "Usuario": "@robertcharlesdarwin5950",
+            "Mensaje": "hola desde de san fernando del valle",
+            "Dia": "Día 1",
+            "Comentarios": [],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "hola desde de san fernando del valle"
+              ]
+            }
+          },
+          {
             "Usuario": "@roxy_55",
             "Mensaje": "la Ciudad de Londres es en Catamarca",
             "Dia": "Día 1",
@@ -35829,7 +36972,7 @@
             }
           }
         ],
-        "Cantidad": 84
+        "Cantidad": 85
       },
       "geometry": {
         "type": "Point",
@@ -36223,28 +37366,6 @@
             }
           },
           {
-            "Usuario": "@marianelaquevedo2872",
-            "Mensaje": "Hola!!! segundo día viendo y acompañando, desde San Juan, Angaco . Aguante el #CONICET",
-            "Dia": "Día 2",
-            "Comentarios": [
-              "no quiero que se termine",
-              "San Juan Angaco presente!!! Aguante la Universidad pública y gratuita"
-            ],
-            "Dias": [
-              "Día 2",
-              "Día 4"
-            ],
-            "ComentariosPorDia": {
-              "Día 2": [
-                "Hola!!! segundo día viendo y acompañando, desde San Juan, Angaco . Aguante el #CONICET"
-              ],
-              "Día 4": [
-                "no quiero que se termine",
-                "San Juan Angaco presente!!! Aguante la Universidad pública y gratuita"
-              ]
-            }
-          },
-          {
             "Usuario": "@marissarodriguez4317",
             "Mensaje": "Amor por esa cerámica de aquella región!! Saludos desde San Juan",
             "Dia": "Día 1",
@@ -36515,7 +37636,7 @@
             }
           }
         ],
-        "Cantidad": 18
+        "Cantidad": 17
       },
       "geometry": {
         "type": "Point",
@@ -37252,40 +38373,6 @@
         "Tipo": "localidad",
         "Oyentes": [
           {
-            "Usuario": "@adelaidaperez8933",
-            "Mensaje": "acompañando desde aguilares Tucuman",
-            "Dia": "Día 1",
-            "Comentarios": [
-              "tengo que ir a conocer esos lugares. vamos Catamarca pueblo de gente buena. Tucuman presente",
-              "no se escucha. mis genios",
-              "Londres. ?",
-              "hay un lugar llamado Belen tambien",
-              "Shinkal cuna de inkas",
-              "nancy solano la mumicipalidad de Londres autiorizo",
-              "aguante el conicet y las universidad publica",
-              "Tucuman presente buen hallazgo"
-            ],
-            "Dias": [
-              "Día 1",
-              "Día 2"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "acompañando desde aguilares Tucuman",
-                "tengo que ir a conocer esos lugares. vamos Catamarca pueblo de gente buena. Tucuman presente",
-                "no se escucha. mis genios",
-                "Londres. ?",
-                "hay un lugar llamado Belen tambien",
-                "Shinkal cuna de inkas",
-                "nancy solano la mumicipalidad de Londres autiorizo",
-                "aguante el conicet y las universidad publica"
-              ],
-              "Día 2": [
-                "Tucuman presente buen hallazgo"
-              ]
-            }
-          },
-          {
             "Usuario": "@alexiabettianaisasmendi579",
             "Mensaje": "Saludos desde Tucumán pero con raíces santamarianas (Catamarca)",
             "Dia": "Día 1",
@@ -37707,42 +38794,6 @@
             "ComentariosPorDia": {
               "Día 4": [
                 "Desde Simoca Tucumán"
-              ]
-            }
-          },
-          {
-            "Usuario": "@liendrorr",
-            "Mensaje": "gracias totales lo estoy mirando desde El PICHAO TUCUMÁN",
-            "Dia": "Día 1",
-            "Comentarios": [
-              "la remera ya ,NO SE PUEDE AMAR LO QUE NO SE CONOCE",
-              "RESISTENCIA INDIGENA !!!!",
-              "saludos desde El PICHAO TUCUMÁN el paraíso escondido",
-              "por favor no respondan los mensajes mala onda , saludos a todos ustedes y se los espera en El PICHAO TUCUMÁN en nuestro sitió arqueológico EL CÓNDOR HUASI, SALUDOS A TODOS",
-              "muy buenos días saludos desde El PICHAO TUCUMÁN dónde se encuentra el Sitio arqueológico El Cóndor Huasi",
-              "gracias totales desde El PICHAO TUCUMÁN"
-            ],
-            "Dias": [
-              "Día 1",
-              "Día 2",
-              "Día 3",
-              "Día 4"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "gracias totales lo estoy mirando desde El PICHAO TUCUMÁN",
-                "la remera ya ,NO SE PUEDE AMAR LO QUE NO SE CONOCE",
-                "RESISTENCIA INDIGENA !!!!"
-              ],
-              "Día 2": [
-                "saludos desde El PICHAO TUCUMÁN el paraíso escondido",
-                "por favor no respondan los mensajes mala onda , saludos a todos ustedes y se los espera en El PICHAO TUCUMÁN en nuestro sitió arqueológico EL CÓNDOR HUASI, SALUDOS A TODOS"
-              ],
-              "Día 3": [
-                "muy buenos días saludos desde El PICHAO TUCUMÁN dónde se encuentra el Sitio arqueológico El Cóndor Huasi"
-              ],
-              "Día 4": [
-                "gracias totales desde El PICHAO TUCUMÁN"
               ]
             }
           },
@@ -38540,7 +39591,7 @@
             }
           }
         ],
-        "Cantidad": 48
+        "Cantidad": 46
       },
       "geometry": {
         "type": "Point",
@@ -39255,31 +40306,6 @@
             }
           },
           {
-            "Usuario": "@martinalejo3161",
-            "Mensaje": "Buen dia, saludos desde Barrancas Jujuy",
-            "Dia": "Día 1",
-            "Comentarios": [
-              "Buen dia saludos desde Barrancas Puna Jujeña",
-              "Buen dia, saludos desde Barrancas Jujuy"
-            ],
-            "Dias": [
-              "Día 1",
-              "Día 2",
-              "Día 4"
-            ],
-            "ComentariosPorDia": {
-              "Día 1": [
-                "Buen dia, saludos desde Barrancas Jujuy"
-              ],
-              "Día 2": [
-                "Buen dia saludos desde Barrancas Puna Jujeña"
-              ],
-              "Día 4": [
-                "Buen dia, saludos desde Barrancas Jujuy"
-              ]
-            }
-          },
-          {
             "Usuario": "@matias9345",
             "Mensaje": "Tienen que ir al antigal de Jujuy !!!",
             "Dia": "Día 1",
@@ -39650,7 +40676,7 @@
             }
           }
         ],
-        "Cantidad": 35
+        "Cantidad": 34
       },
       "geometry": {
         "type": "Point",
@@ -41686,6 +42712,52 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Sauce Viejo",
+        "Provincia": "Santa Fe",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@danielaruscitti5221",
+            "Mensaje": "gracias por difundir el trabajo de campo . Soy museologa y es muy enriquecedor poder ver el trabajo de los arqueologos en vivo y en directo",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "por mas ciencia ... AGUANTE LA CIENCIA ARGENTINA!!!",
+              "Vamos por más hallazgos !!! Haciendo el aguante desde el Museo monte de los Padres de Sauce Viejo, Provincia de Santa Fe",
+              "buenas , aca haciendo el aguante !!!"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "gracias por difundir el trabajo de campo . Soy museologa y es muy enriquecedor poder ver el trabajo de los arqueologos en vivo y en directo",
+                "por mas ciencia ... AGUANTE LA CIENCIA ARGENTINA!!!"
+              ],
+              "Día 2": [
+                "Vamos por más hallazgos !!! Haciendo el aguante desde el Museo monte de los Padres de Sauce Viejo, Provincia de Santa Fe"
+              ],
+              "Día 3": [
+                "buenas , aca haciendo el aguante !!!"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.83723,
+          -31.77103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Senillosa",
         "Provincia": "Neuquén",
         "Pais": "Argentina",
@@ -41832,6 +42904,63 @@
         "coordinates": [
           -61.79324,
           -38.13851
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Sierras Chicas",
+        "Provincia": "Córdoba",
+        "Pais": "Argentina",
+        "Tipo": "region",
+        "Oyentes": [
+          {
+            "Usuario": "@jorgelazzeri1044",
+            "Mensaje": "Felicitaciones al grupo por el trabajo que están realizando.Abrazo desde Cerro Azul , Cordoba",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "son los Caminos de Rodolfo Kusch en nuestra América Profunda",
+              "Abrazos y saludos desde Villa Cerro Azul Cordoba!!!",
+              "La América Profunda de Kusch Presente!!!!",
+              "Felicitciones!!! excelentes",
+              "nuevamente desde las Sierras Chicas, Córdoba!!!",
+              "saludos y felicitaciones desde las Sierras Chicas,Villa Cerro Azul ,Córdoba!!!!",
+              "Gracias!!!!"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Felicitaciones al grupo por el trabajo que están realizando.Abrazo desde Cerro Azul , Cordoba",
+                "son los Caminos de Rodolfo Kusch en nuestra América Profunda"
+              ],
+              "Día 2": [
+                "Abrazos y saludos desde Villa Cerro Azul Cordoba!!!",
+                "La América Profunda de Kusch Presente!!!!"
+              ],
+              "Día 3": [
+                "Felicitciones!!! excelentes",
+                "nuevamente desde las Sierras Chicas, Córdoba!!!"
+              ],
+              "Día 4": [
+                "saludos y felicitaciones desde las Sierras Chicas,Villa Cerro Azul ,Córdoba!!!!",
+                "Gracias!!!!"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.24984,
+          -31.30787
         ]
       }
     },
@@ -42032,6 +43161,52 @@
         "coordinates": [
           -61.56066,
           -30.94508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "São Paulo",
+        "Provincia": "São Paulo",
+        "Pais": "Brasil",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@giselaclerici1350",
+            "Mensaje": "Qué orgullo poder verlos!! Gracias, abrazos de São Paulo, Brasil. aguante la educación pública, laica y gratuita",
+            "Dia": "Día 2",
+            "Comentarios": [
+              "Viva la educación pública y gratuita! Viva Argentina. #FueraMilei",
+              "Gracias a todos por este esfuerzo y por cViva le educación pública, laica y gratuita. #FueraMilei",
+              "El maíz, el poroto y el zapallo",
+              "Viva la educación pública y gratuita. #FueraMilei",
+              "Un lujo, todo. Muchas gracias. Viva la educación pública y gratuita. #FueraMilei",
+              "hasta mañana"
+            ],
+            "Dias": [
+              "Día 2"
+            ],
+            "ComentariosPorDia": {
+              "Día 2": [
+                "Qué orgullo poder verlos!! Gracias, abrazos de São Paulo, Brasil. aguante la educación pública, laica y gratuita",
+                "Viva la educación pública y gratuita! Viva Argentina. #FueraMilei",
+                "Gracias a todos por este esfuerzo y por cViva le educación pública, laica y gratuita. #FueraMilei",
+                "El maíz, el poroto y el zapallo",
+                "Viva la educación pública y gratuita. #FueraMilei",
+                "Un lujo, todo. Muchas gracias. Viva la educación pública y gratuita. #FueraMilei",
+                "hasta mañana"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.63331,
+          -23.55052
         ]
       }
     },
@@ -42805,6 +43980,45 @@
         "coordinates": [
           -58.3896,
           -34.7726
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Tierra del Fuego",
+        "Provincia": "Tierra del Fuego",
+        "Pais": "Argentina",
+        "Tipo": "region",
+        "Oyentes": [
+          {
+            "Usuario": "@olgadumrauf",
+            "Mensaje": "desde TDF AeIAS",
+            "Dia": "Día 3",
+            "Comentarios": [
+              "buena jornada"
+            ],
+            "Dias": [
+              "Día 2",
+              "Día 3"
+            ],
+            "ComentariosPorDia": {
+              "Día 2": [
+                "buena jornada"
+              ],
+              "Día 3": [
+                "desde TDF AeIAS"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -67.5679,
+          -54.38152
         ]
       }
     },
@@ -44471,6 +45685,150 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Valle de Calamuchita",
+        "Provincia": "Córdoba",
+        "Pais": "Argentina",
+        "Tipo": "region",
+        "Oyentes": [
+          {
+            "Usuario": "@Carolinaznojil",
+            "Mensaje": "carolina desde sta rosa de calamuchita cba saludos y estare atenta a tan linda experiencia !!! Felicitaciones",
+            "Dia": "Día 1",
+            "Comentarios": [],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "carolina desde sta rosa de calamuchita cba saludos y estare atenta a tan linda experiencia !!! Felicitaciones"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.55,
+          -32.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Valle de Punilla",
+        "Provincia": "Córdoba",
+        "Pais": "Argentina",
+        "Tipo": "region",
+        "Oyentes": [
+          {
+            "Usuario": "@ritabargas9402",
+            "Mensaje": "Aguante Conicet",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Aguante la ciencia Argentina.... desde Ipem 393 Amelia Nelida Insaurralde de Santa Maria de Punilla esteremos siguiendo tan valioso trabajo",
+              "Aguante conicet y la universidad pública.... desde IPEM.393 Amelia Insaurralde de Santa María de Punilla",
+              "graciassss.... por mucha mas ciencia argentina al acceso de todos... conocer para amar y valorar",
+              "graciassss. Aguante Conicet, la ciencia argentina y la universidad pública y gratuita. Educar es amar"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Aguante Conicet",
+                "Aguante la ciencia Argentina.... desde Ipem 393 Amelia Nelida Insaurralde de Santa Maria de Punilla esteremos siguiendo tan valioso trabajo"
+              ],
+              "Día 2": [
+                "Aguante conicet y la universidad pública.... desde IPEM.393 Amelia Insaurralde de Santa María de Punilla"
+              ],
+              "Día 4": [
+                "graciassss.... por mucha mas ciencia argentina al acceso de todos... conocer para amar y valorar",
+                "graciassss. Aguante Conicet, la ciencia argentina y la universidad pública y gratuita. Educar es amar"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.47,
+          -31.33
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Valle de Uco",
+        "Provincia": "Mendoza",
+        "Pais": "Argentina",
+        "Tipo": "region",
+        "Oyentes": [
+          {
+            "Usuario": "@JulianaElizondo-x9e",
+            "Mensaje": "vamooooooos",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "Mendozaaaaaaa",
+              "que EMOCIONANTEEEEEEEEEEEEE",
+              "SEPUEDE VISITAR????",
+              "MAYRA COMO ES TU INSTAGRAM???",
+              "MAYRA COMO ES TU INSTA?????",
+              "MAYRA TU INSTAAAAAAAAAAA",
+              "QUIERO VISITARTEEEEE",
+              "EN FEBREROOOOO",
+              "GENIIIIA TE ESCUCHARIA POR HORAS",
+              "TE ESPERO EN EMDNOZA CUANDO QUIERAS Y TE MUESTRO MI LUGAR",
+              "SIII PASEN INFOOOOO PARA COMPARTIIIIR",
+              "holaa chicoss!saludos desde valle de uco mendozaaaa",
+              "chauuuu genioooos"
+            ],
+            "Dias": [
+              "Día 1",
+              "Día 2"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "vamooooooos",
+                "Mendozaaaaaaa",
+                "que EMOCIONANTEEEEEEEEEEEEE",
+                "SEPUEDE VISITAR????",
+                "MAYRA COMO ES TU INSTAGRAM???",
+                "MAYRA COMO ES TU INSTA?????",
+                "MAYRA TU INSTAAAAAAAAAAA",
+                "QUIERO VISITARTEEEEE",
+                "EN FEBREROOOOO",
+                "GENIIIIA TE ESCUCHARIA POR HORAS",
+                "TE ESPERO EN EMDNOZA CUANDO QUIERAS Y TE MUESTRO MI LUGAR",
+                "SIII PASEN INFOOOOO PARA COMPARTIIIIR"
+              ],
+              "Día 2": [
+                "holaa chicoss!saludos desde valle de uco mendozaaaa",
+                "chauuuu genioooos"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -69.05,
+          -33.6
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Valle Hermoso",
         "Provincia": "Córdoba",
         "Pais": "Argentina",
@@ -45758,6 +47116,80 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Villa Giardino",
+        "Provincia": "Córdoba",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@SantiagoZucheri-j3c",
+            "Mensaje": "es inpresionante",
+            "Dia": "Día 2",
+            "Comentarios": [
+              "me interesa la desenteracion de cosas del pasado",
+              "me quito el sombrero un saludo de villa giardino cordoba"
+            ],
+            "Dias": [
+              "Día 2"
+            ],
+            "ComentariosPorDia": {
+              "Día 2": [
+                "es inpresionante",
+                "me interesa la desenteracion de cosas del pasado",
+                "me quito el sombrero un saludo de villa giardino cordoba"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.49694,
+          -31.05038
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Villa Gobernador Gálvez",
+        "Provincia": "Santa Fe",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@miriamgasparini127",
+            "Mensaje": "Cordiales saludos , desde Argentina , Santa Fe , Villa Gobernador Gálvez",
+            "Dia": "Día 2",
+            "Comentarios": [
+              "Que lindo lugar , con árboles y montañas !"
+            ],
+            "Dias": [
+              "Día 2"
+            ],
+            "ComentariosPorDia": {
+              "Día 2": [
+                "Cordiales saludos , desde Argentina , Santa Fe , Villa Gobernador Gálvez",
+                "Que lindo lugar , con árboles y montañas !"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.63374,
+          -33.02508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Villa La Angostura",
         "Provincia": "Neuquén",
         "Pais": "Argentina",
@@ -45992,6 +47424,45 @@
     {
       "type": "Feature",
       "properties": {
+        "Lugar": "Villa Ojo de Agua",
+        "Provincia": "Santiago del Estero",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@anasaconi6163",
+            "Mensaje": "bravo ConicetUCkszU2WH9gy1mb0dV-11UJg/hands-yellow-heart-reddesde villa ojo de agua santiago del estero",
+            "Dia": "Día 3",
+            "Comentarios": [
+              "hola desde el sur santiagueño"
+            ],
+            "Dias": [
+              "Día 3",
+              "Día 4"
+            ],
+            "ComentariosPorDia": {
+              "Día 3": [
+                "bravo ConicetUCkszU2WH9gy1mb0dV-11UJg/hands-yellow-heart-reddesde villa ojo de agua santiago del estero"
+              ],
+              "Día 4": [
+                "hola desde el sur santiagueño"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.69502,
+          -29.50277
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Lugar": "Villa Quinteros",
         "Provincia": "Tucumán",
         "Pais": "Argentina",
@@ -46055,6 +47526,44 @@
         "coordinates": [
           -67.0824,
           -39.09456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Lugar": "Villa San Lorenzo",
+        "Provincia": "Salta",
+        "Pais": "Argentina",
+        "Tipo": "localidad",
+        "Oyentes": [
+          {
+            "Usuario": "@marisadelvalleguedilla2506",
+            "Mensaje": "Hola saludos desde Salta Capital",
+            "Dia": "Día 1",
+            "Comentarios": [
+              "200",
+              "Holaaaa!!! Desde Villa San Lorenzo - Salta"
+            ],
+            "Dias": [
+              "Día 1"
+            ],
+            "ComentariosPorDia": {
+              "Día 1": [
+                "Hola saludos desde Salta Capital",
+                "200",
+                "Holaaaa!!! Desde Villa San Lorenzo - Salta"
+              ]
+            }
+          }
+        ],
+        "Cantidad": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.48631,
+          -24.73123
         ]
       }
     },
@@ -46179,7 +47688,7 @@
     {
       "type": "Feature",
       "properties": {
-        "Lugar": "Villa Yacanto",
+        "Lugar": "Villa Yacanto de Calamuchita",
         "Provincia": "Córdoba",
         "Pais": "Argentina",
         "Tipo": "localidad",

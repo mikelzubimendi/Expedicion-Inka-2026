@@ -1562,15 +1562,20 @@ def build_features(best: dict[str, Match], all_messages: dict[str, list[Message]
             continue
         records[user].append((user, place, match.mensaje))
 
-    for user, entry in revision.get("incluir", {}).items():
+    for user, entries in revision.get("incluir", {}).items():
         if user in excluded:
             continue
-        place = place_from_override(entry, resolver)
-        if not place or norm(place.nombre) in excluded_places:
-            continue
+        # Cada usuario puede incluirse en un solo lugar (objeto) o en varios
+        # (lista de objetos), por ejemplo si mencionó más de una localidad.
+        if isinstance(entries, dict):
+            entries = [entries]
         messages = all_messages.get(user, [])
         anchor = messages[0] if messages else Message(user, "", 0)
-        records[user].append((user, place, anchor))
+        for entry in entries:
+            place = place_from_override(entry, resolver)
+            if not place or norm(place.nombre) in excluded_places:
+                continue
+            records[user].append((user, place, anchor))
 
     features: dict[tuple, dict] = {}
     for user, entries in records.items():
@@ -1786,6 +1791,10 @@ def main() -> None:
 
     matches, unresolved = choose_matches(grouped, resolver, verbose=args.verbose)
     best = pick_best_per_user(matches)
+    revision = load_revision(args.revision)
+    # Los usuarios ubicados a mano en revision.json ya no son "no detectados".
+    resolved_by_revision = set(revision.get("incluir", {})) - set(revision.get("excluir_usuarios", []))
+    unresolved = [row for row in unresolved if row["usuario"] not in resolved_by_revision]
     print(f"Usuarios con localidad detectada: {len(best)}", file=sys.stderr)
     if unresolved:
         print(f"Usuarios sin ubicación: {len(unresolved)} (ver {args.no_detectados})", file=sys.stderr)
@@ -1808,7 +1817,6 @@ def main() -> None:
         geocoder.save()
         return
 
-    revision = load_revision(args.revision)
     incluir_baja = args.incluir_baja or revision.get("incluir_baja", False)
     features = build_features(best, grouped, revision, resolver,
                               incluir_baja=incluir_baja)

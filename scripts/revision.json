@@ -1,6 +1,5 @@
 {
   "excluir_usuarios": [
-    "@RocioFranco-mb4tx",
     "@bettydonati1811",
     "@Elisamicozzi6950",
     "@Paulensis",
@@ -172,6 +171,118 @@
       "Pais": "Argentina",
       "lat": -26.5869996,
       "lon": -66.9413064
+    },
+    "@adelaidaperez8933": {
+      "Lugar": "Aguilares",
+      "Provincia": "Tucumán",
+      "Pais": "Argentina",
+      "lat": -27.43148,
+      "lon": -65.61466,
+      "Tipo": "localidad"
+    },
+    "@marianelaquevedo2872": {
+      "Lugar": "Angaco",
+      "Provincia": "San Juan",
+      "Pais": "Argentina",
+      "lat": -31.4,
+      "lon": -68.36667,
+      "Tipo": "localidad"
+    },
+    "@negrogomeeee": {
+      "Lugar": "Balsa Las Perlas",
+      "Provincia": "Río Negro",
+      "Pais": "Argentina",
+      "lat": -38.9828572,
+      "lon": -68.139898,
+      "Tipo": "localidad"
+    },
+    "@martinalejo3161": {
+      "Lugar": "Barrancas",
+      "Provincia": "Jujuy",
+      "Pais": "Argentina",
+      "lat": -23.3420099,
+      "lon": -66.0914002,
+      "Tipo": "localidad"
+    },
+    "@juliaelenacaballero6566": {
+      "Lugar": "Capioví",
+      "Provincia": "Misiones",
+      "Pais": "Argentina",
+      "lat": -26.9282667,
+      "lon": -55.0573222,
+      "Tipo": "localidad"
+    },
+    "@IvanaCarlaMunini": {
+      "Lugar": "Cañada de Gómez",
+      "Provincia": "Santa Fe",
+      "Pais": "Argentina",
+      "lat": -32.8234448,
+      "lon": -61.3905125,
+      "Tipo": "localidad"
+    },
+    "@carinaortigala": {
+      "Lugar": "Colonia Las Rosas",
+      "Provincia": "Mendoza",
+      "Pais": "Argentina",
+      "lat": -33.6044294,
+      "lon": -69.1017803,
+      "Tipo": "localidad"
+    },
+    "@RocioFranco-mb4tx": {
+      "Lugar": "Coronel Bogado",
+      "Provincia": "Santa Fe",
+      "Pais": "Argentina",
+      "lat": -33.3156267,
+      "lon": -60.6028608,
+      "Tipo": "localidad"
+    },
+    "@JULIETAYanez-kn5ss": {
+      "Lugar": "El Barrial",
+      "Provincia": "Salta",
+      "Pais": "Argentina",
+      "lat": -25.9204355,
+      "lon": -65.9471798,
+      "Tipo": "localidad"
+    },
+    "@liendrorr": {
+      "Lugar": "El Pichao",
+      "Provincia": "Tucumán",
+      "Pais": "Argentina",
+      "lat": -26.3565,
+      "lon": -66.0295,
+      "Tipo": "localidad"
+    },
+    "@cuquiponcedeleon7669": {
+      "Lugar": "Libertador General San Martín",
+      "Provincia": "Jujuy",
+      "Pais": "Argentina",
+      "lat": -23.81521,
+      "lon": -64.79286,
+      "Tipo": "localidad"
+    },
+    "@ecoalmaviajera": {
+      "Lugar": "Puerto Piray",
+      "Provincia": "Misiones",
+      "Pais": "Argentina",
+      "lat": -26.46734,
+      "lon": -54.71803,
+      "Tipo": "localidad"
+    },
+    "@SuperMariclari": {
+      "Lugar": "San Antonio Oeste",
+      "Provincia": "Río Negro",
+      "Pais": "Argentina",
+      "lat": -40.73013,
+      "lon": -64.93897,
+      "Tipo": "localidad"
+    },
+    "@MartaFabing": {
+      "Lugar": "Villa Yacanto de Calamuchita",
+      "Provincia": "Córdoba",
+      "Pais": "Argentina",
+      "lat": -32.10359,
+      "lon": -64.75452,
+      "Tipo": "localidad"
     }
   },
   "incluir": {
@@ -196,13 +307,24 @@
       "lat": -42.76728,
       "lon": -65.03668
     },
-    "@ritabargas9402": {
-      "Lugar": "Santa María de Punilla",
-      "Provincia": "Córdoba",
-      "Pais": "Argentina",
-      "lat": -31.27564,
-      "lon": -64.46363
-    },
+    "@ritabargas9402": [
+      {
+        "Lugar": "Santa María de Punilla",
+        "Provincia": "Córdoba",
+        "Pais": "Argentina",
+        "lat": -31.27564,
+        "lon": -64.46363,
+        "Tipo": "localidad"
+      },
+      {
+        "Lugar": "Valle de Punilla",
+        "Provincia": "Córdoba",
+        "Pais": "Argentina",
+        "lat": -31.33,
+        "lon": -64.47,
+        "Tipo": "region"
+      }
+    ],
     "@rosygomez7069": {
       "Lugar": "La Chacarita",
       "Provincia": "Catamarca",
@@ -237,6 +359,192 @@
       "Pais": "Argentina",
       "lat": -28.46901,
       "lon": -65.77892
+    },
+    "@victoriaraschetti4336": {
+      "Lugar": "Cafferata",
+      "Provincia": "Santa Fe",
+      "Pais": "Argentina",
+      "lat": -33.4395421,
+      "lon": -62.0862837,
+      "Tipo": "localidad"
+    },
+    "@patriciaesponda9879": {
+      "Lugar": "Dina Huapi",
+      "Provincia": "Río Negro",
+      "Pais": "Argentina",
+      "lat": -41.0712425,
+      "lon": -71.1609004,
+      "Tipo": "localidad"
+    },
+    "@martinatencio2668": {
+      "Lugar": "Jáchal",
+      "Provincia": "San Juan",
+      "Pais": "Argentina",
+      "lat": -30.24175,
+      "lon": -68.74646,
+      "Tipo": "localidad"
+    },
+    "@HectorArielLedesmaGuaraz": {
+      "Lugar": "La Banda",
+      "Provincia": "Santiago del Estero",
+      "Pais": "Argentina",
+      "lat": -27.73065,
+      "lon": -64.24336,
+      "Tipo": "localidad"
+    },
+    "@edithfaviere6665": {
+      "Lugar": "La Paz",
+      "Provincia": "Entre Ríos",
+      "Pais": "Argentina",
+      "lat": -30.74048,
+      "lon": -59.6443,
+      "Tipo": "localidad"
+    },
+    "@Marceloogarcia61": {
+      "Lugar": "La Sirena",
+      "Provincia": "San Luis",
+      "Pais": "Argentina",
+      "lat": -31.944294,
+      "lon": -65.822253,
+      "Tipo": "localidad"
+    },
+    "@Hustle_Hackers": {
+      "Lugar": "Manchester",
+      "Provincia": "Inglaterra",
+      "Pais": "Reino Unido",
+      "lat": 53.480759,
+      "lon": -2.242631,
+      "Tipo": "localidad"
+    },
+    "@TurismoPuebloLiebig": {
+      "Lugar": "Pueblo Liebig",
+      "Provincia": "Entre Ríos",
+      "Pais": "Argentina",
+      "lat": -32.1550231,
+      "lon": -58.1928741,
+      "Tipo": "localidad"
+    },
+    "@giselaclerici1350": {
+      "Lugar": "São Paulo",
+      "Provincia": "São Paulo",
+      "Pais": "Brasil",
+      "lat": -23.55052,
+      "lon": -46.633308,
+      "Tipo": "localidad"
+    },
+    "@danielaruscitti5221": {
+      "Lugar": "Sauce Viejo",
+      "Provincia": "Santa Fe",
+      "Pais": "Argentina",
+      "lat": -31.7710276,
+      "lon": -60.8372302,
+      "Tipo": "localidad"
+    },
+    "@SantiagoZucheri-j3c": {
+      "Lugar": "Villa Giardino",
+      "Provincia": "Córdoba",
+      "Pais": "Argentina",
+      "lat": -31.0503796,
+      "lon": -64.4969372,
+      "Tipo": "localidad"
+    },
+    "@miriamgasparini127": {
+      "Lugar": "Villa Gobernador Gálvez",
+      "Provincia": "Santa Fe",
+      "Pais": "Argentina",
+      "lat": -33.0250796,
+      "lon": -60.633744,
+      "Tipo": "localidad"
+    },
+    "@anasaconi6163": {
+      "Lugar": "Villa Ojo de Agua",
+      "Provincia": "Santiago del Estero",
+      "Pais": "Argentina",
+      "lat": -29.5027741,
+      "lon": -63.6950156,
+      "Tipo": "localidad"
+    },
+    "@lyaca1312": [
+      {
+        "Lugar": "Barrio San José",
+        "Provincia": "Corrientes",
+        "Pais": "Argentina",
+        "lat": -27.4788154,
+        "lon": -58.7945742,
+        "Tipo": "barrio"
+      },
+      {
+        "Lugar": "Laguna Seca",
+        "Provincia": "Corrientes",
+        "Pais": "Argentina",
+        "lat": -27.4934082,
+        "lon": -58.8009668,
+        "Tipo": "barrio"
+      }
+    ],
+    "@jorgelazzeri1044": {
+      "Lugar": "Sierras Chicas",
+      "Provincia": "Córdoba",
+      "Pais": "Argentina",
+      "lat": -31.3078683,
+      "lon": -64.2498384,
+      "Tipo": "region"
+    },
+    "@Carolinaznojil": {
+      "Lugar": "Valle de Calamuchita",
+      "Provincia": "Córdoba",
+      "Pais": "Argentina",
+      "lat": -32.0,
+      "lon": -64.55,
+      "Tipo": "region"
+    },
+    "@JulianaElizondo-x9e": {
+      "Lugar": "Valle de Uco",
+      "Provincia": "Mendoza",
+      "Pais": "Argentina",
+      "lat": -33.6,
+      "lon": -69.05,
+      "Tipo": "region"
+    },
+    "@marisadelvalleguedilla2506": {
+      "Lugar": "Villa San Lorenzo",
+      "Provincia": "Salta",
+      "Pais": "Argentina",
+      "lat": -24.73123,
+      "lon": -65.48631,
+      "Tipo": "localidad"
+    },
+    "@rosataborda1031": {
+      "Lugar": "Monte Caseros",
+      "Provincia": "Corrientes",
+      "Pais": "Argentina",
+      "lat": -30.24942,
+      "lon": -57.62948,
+      "Tipo": "localidad"
+    },
+    "@martinbuiatti8013": {
+      "Lugar": "Bolivia",
+      "Provincia": "",
+      "Pais": "Bolivia",
+      "lat": -16.290154,
+      "lon": -63.588653,
+      "Tipo": "pais"
+    },
+    "@aracelifernandez2409": {
+      "Lugar": "Andorra",
+      "Provincia": "",
+      "Pais": "Andorra",
+      "lat": 42.546245,
+      "lon": 1.601554,
+      "Tipo": "pais"
+    },
+    "@raulcarrizo1763": {
+      "Lugar": "Gotemburgo",
+      "Provincia": "Västra Götaland",
+      "Pais": "Suecia",
+      "lat": 57.70887,
+      "lon": 11.97456,
+      "Tipo": "localidad"
     }
   },
   "incluir_baja": true

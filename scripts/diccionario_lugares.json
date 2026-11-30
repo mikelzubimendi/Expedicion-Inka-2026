@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-28T13:13:16+00:00",
+ "actualizado": "2026-11-30T22:51:49+00:00",
  "lugares": {
   "abrazo desde jujuy": {
    "Lugar": "San Salvador de Jujuy",
@@ -819,20 +819,20 @@
    "Tipo": "localidad"
   },
   "canada": {
-   "Lugar": "Canada",
+   "Lugar": "Canadá",
    "Provincia": "",
-   "Pais": "Canada",
+   "Pais": "Canadá",
    "lat": 56.1304,
    "lon": -106.3468,
    "Tipo": "pais"
   },
   "canada de gomez": {
-   "Lugar": "Canada",
-   "Provincia": "",
-   "Pais": "Canada",
-   "lat": 56.1304,
-   "lon": -106.3468,
-   "Tipo": "pais"
+   "Lugar": "Cañada de Gómez",
+   "Provincia": "Santa Fe",
+   "Pais": "Argentina",
+   "lat": -32.82122,
+   "lon": -61.3952,
+   "Tipo": "localidad"
   },
   "capilla del monte": {
    "Lugar": "Capilla del Monte",
@@ -3283,17 +3283,17 @@
    "Tipo": "localidad"
   },
   "mexico": {
-   "Lugar": "Mexico",
+   "Lugar": "México",
    "Provincia": "",
-   "Pais": "Mexico",
+   "Pais": "México",
    "lat": 23.6345,
    "lon": -102.5528,
    "Tipo": "pais"
   },
   "mexico chicos": {
-   "Lugar": "Mexico",
+   "Lugar": "México",
    "Provincia": "",
-   "Pais": "Mexico",
+   "Pais": "México",
    "lat": 23.6345,
    "lon": -102.5528,
    "Tipo": "pais"

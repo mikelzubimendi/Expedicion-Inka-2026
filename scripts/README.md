@@ -81,7 +81,8 @@ python3 scripts/generar_localidades.py --actualizar-chat
    todos sus otros comentarios como metadata.
 
 Los resultados dudosos quedan en `scripts/reporte.csv` con una columna de confianza, y los
-usuarios que quedaron sin ubicación en `scripts/no_detectados.csv`. Las ubicaciones de
+usuarios que quedaron sin ubicación en `scripts/no_detectados.csv`. Ese CSV no incluye a los
+usuarios que ya se ubicaron a mano con `incluir` en `revision.json`. Las ubicaciones de
 confianza baja se excluyen por defecto; se pueden incluir con `--incluir-baja`, con
 `"incluir_baja": true` en `revision.json`, o corregir en `revision.json`.
 
@@ -159,7 +160,14 @@ mucho más rápidas porque se reutilizan la caché y el diccionario.
 - `excluir_usuarios`: no incluye a ese usuario en el mapa.
 - `excluir_lugares`: descarta un lugar completo (por ejemplo, falsos positivos).
 - `corregir`: reemplaza la ubicación detectada para un usuario.
-- `incluir`: agrega un usuario que el detector no encontró.
+- `incluir`: agrega un usuario que el detector no encontró. También acepta una lista de
+  lugares cuando el mismo usuario mencionó más de una localidad:
+  ```json
+  "@un_usuario": [
+    { "Lugar": "Villa Giardino", "Provincia": "Córdoba", "Pais": "Argentina", "lat": -31.05, "lon": -64.49694 },
+    { "Lugar": "Valle de Punilla", "Provincia": "Córdoba", "Pais": "Argentina", "lat": -31.33, "lon": -64.47, "Tipo": "region" }
+  ]
+  ```
 - `incluir_baja`: si es `true`, publica también los lugares de confianza baja (por defecto
   se excluyen).
 
