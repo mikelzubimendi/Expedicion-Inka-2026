@@ -28,6 +28,9 @@ video, o los muestran todos juntos. El botón del encabezado lleva directo al st
 
 - Mapa oscuro con capa satelital opcional y **botón de modo claro/oscuro** (se recuerda en el
   navegador).
+- Dos mapas base: **IGN oficial** (por defecto, con la toponimia argentina e “Islas Malvinas”)
+  y **OpenStreetMap con etiqueta propia** sobre las islas. Se cambian desde el control de
+  capas o con `?base=ign` / `?base=osm`; la elección se recuerda en el navegador.
 - Tres modos de visualización: **Agrupados** (clustering por escala), **Puntos** (cada lugar
   como marcador individual, sin agrupar) y **Densidad** (mapa de calor que colorea según la
   cantidad de oyentes de cada lugar). La preferencia se recuerda en el navegador.

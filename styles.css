@@ -126,6 +126,56 @@ html[data-theme="light"] .dark-tiles {
   filter: none;
 }
 
+.malvinas-marker {
+  background: none;
+  border: 0;
+}
+
+.malvinas-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transform: translate(-50%, -50%);
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  background: rgba(15, 15, 23, 0.88);
+  color: var(--text);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  pointer-events: none;
+}
+
+.malvinas-panel span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"] .malvinas-panel {
+  border-color: rgba(70, 45, 30, 0.18);
+  background: rgba(255, 252, 246, 0.92);
+  color: #241a14;
+  box-shadow: 0 8px 22px rgba(80, 50, 30, 0.16);
+}
+
+html[data-theme="light"] .malvinas-panel span {
+  color: #7a6a5f;
+}
+
 .map-vignette {
   position: fixed;
   inset: 0;

@@ -2,7 +2,7 @@
 
 // Subir APP_VERSION al cambiar app.js/styles.css (también en index.html).
 // Subir DATA_VERSION al regenerar localidades.geojson.
-const APP_VERSION = '20261130b';
+const APP_VERSION = '20261130c';
 const DATA_VERSION = '20261128c';
 const DATA_URL = 'localidades.geojson?v=' + DATA_VERSION;
 const STREAM_URL = 'https://www.youtube.com/watch?v=CtAJIkQDiyQ';
@@ -79,11 +79,83 @@ const map = L.map('map', {
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
 
-const darkBase = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+const BASE_KEY = 'mapa-inka-base';
+const BASE_PARAM = new URLSearchParams(location.search).get('base');
+let storedBase = null;
+try {
+  storedBase = localStorage.getItem(BASE_KEY);
+} catch (error) {
+  /* sin almacenamiento disponible */
+}
+const initialBase = ['ign', 'osm', 'sat'].includes(BASE_PARAM)
+  ? BASE_PARAM
+  : (['ign', 'osm', 'sat'].includes(storedBase) ? storedBase : 'ign');
+
+map.createPane('malvinasPane');
+map.getPane('malvinasPane').style.zIndex = 350;
+map.getPane('malvinasPane').style.pointerEvents = 'none';
+
+// Opción 2: mapa oficial del IGN. Muestra "Islas Malvinas (Arg.)" y la
+// toponimia oficial argentina.
+const ignBase = L.tileLayer(
+  'https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG:3857@png/{z}/{x}/{y}.png',
+  {
+    tms: true,
+    maxZoom: 18,
+    maxNativeZoom: 18,
+    className: 'dark-tiles',
+    attribution: '&copy; <a href="https://www.ign.gob.ar/" target="_blank" rel="noopener">Argenmap v2 · IGN</a>',
+  }
+);
+
+// Opción 4: OpenStreetMap + etiqueta propia sobre las islas. La etiqueta tapa
+// el rótulo "Falkland Islands" de las teselas base.
+const osmBase = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   className: 'dark-tiles',
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
 });
+
+const MALVINAS_LABELS = {
+  3: { lat: -50.4, lon: -58.8, width: 92, height: 44 },
+  4: { lat: -50.8, lon: -58.8, width: 112, height: 52 },
+  5: { lat: -51.6, lon: -58.8, width: 132, height: 64 },
+  6: { lat: -51.6, lon: -58.8, width: 164, height: 78 },
+  7: { lat: -51.7, lon: -58.8, width: 200, height: 96 },
+  8: { lat: -51.7, lon: -58.8, width: 238, height: 114 },
+  9: { lat: -51.7, lon: -58.8, width: 276, height: 132 },
+  10: { lat: -51.7, lon: -58.8, width: 300, height: 144 },
+};
+
+const malvinasOverlay = L.marker([-51.7, -59.0], {
+  pane: 'malvinasPane',
+  interactive: false,
+  keyboard: false,
+  icon: L.divIcon({
+    className: 'malvinas-marker',
+    html: '<div class="malvinas-panel"><strong>Islas Malvinas</strong><span>Argentina</span></div>',
+    iconSize: [0, 0],
+  }),
+});
+
+function updateMalvinasOverlay() {
+  const panel = malvinasOverlay.getElement()?.querySelector('.malvinas-panel');
+  if (!panel) return;
+  const config = MALVINAS_LABELS[map.getZoom()];
+  if (!config) {
+    panel.style.display = 'none';
+    return;
+  }
+  panel.style.display = 'flex';
+  panel.style.width = config.width + 'px';
+  panel.style.height = config.height + 'px';
+  malvinasOverlay.setLatLng([config.lat, config.lon]);
+}
+
+malvinasOverlay.on('add', updateMalvinasOverlay);
+map.on('zoomend', updateMalvinasOverlay);
+
+const osmBaseWithLabel = L.layerGroup([osmBase, malvinasOverlay]);
 
 const satellite = L.tileLayer(
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -93,11 +165,41 @@ const satellite = L.tileLayer(
   }
 );
 
-darkBase.addTo(map);
-L.control.layers({ 'Noche': darkBase, 'Satélite': satellite }, null, {
+const bases = { ign: ignBase, osm: osmBaseWithLabel, sat: satellite };
+bases[initialBase].addTo(map);
+
+L.control.layers({
+  'IGN (oficial)': ignBase,
+  'OSM (etiqueta)': osmBaseWithLabel,
+  'Satélite': satellite,
+}, null, {
   position: 'topright',
   collapsed: true,
 }).addTo(map);
+
+map.on('baselayerchange', (event) => {
+  const key = event.layer === ignBase ? 'ign' : event.layer === osmBaseWithLabel ? 'osm' : 'sat';
+  try {
+    localStorage.setItem(BASE_KEY, key);
+  } catch (error) {
+    /* sin almacenamiento disponible */
+  }
+});
+
+// El caché del IGN tiene problemas por encima de z8 en la zona de Malvinas.
+// Al acercarse a las islas se usan teselas z8 ampliadas para no mostrar
+// teselas de otra región.
+function updateIgnNativeZoom() {
+  const nearFalklands = map.getCenter().distanceTo(L.latLng(-51.7, -59.0)) < 900000;
+  const nativeZoom = nearFalklands ? 8 : 18;
+  if (ignBase.options.maxNativeZoom !== nativeZoom) {
+    ignBase.options.maxNativeZoom = nativeZoom;
+    if (map.hasLayer(ignBase)) ignBase.redraw();
+  }
+}
+
+map.on('moveend zoomend', updateIgnNativeZoom);
+updateIgnNativeZoom();
 
 const ThemeToggle = L.Control.extend({
   options: { position: 'topright' },
