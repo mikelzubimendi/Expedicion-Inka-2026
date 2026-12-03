@@ -23,8 +23,9 @@ Cada marcador es una localidad. Al abrirlo se ve:
 La lista lateral se puede buscar por localidad, provincia, usuario o texto de un comentario.
 Los botones **Todos / Día 1 / Día 2 / Día 3 / Día 4** filtran los oyentes y comentarios de cada
 video, o los muestran todos juntos. El botón del encabezado lleva directo al streaming.
-El panel también tiene una pestaña **Estadísticas** con totales y gráficos de barras por
-provincia, localidad, país y día.
+El panel también tiene dos pestañas más: **Estadísticas**, con totales y gráficos de barras por
+provincia, localidad, país y día, y **Palabras**, con una nube de los conceptos más mencionados
+en los comentarios del chat.
 
 ## Funcionalidades
 
@@ -39,6 +40,10 @@ provincia, localidad, país y día.
 - Pestaña **Estadísticas** con tarjetas de totales y gráficos de barras por **provincia**,
   **localidad**, **país** y **día**. Respeta el filtro de día y permite ver de un vistazo
   dónde se concentra la comunidad.
+- Pestaña **Palabras** con una nube ponderada de los términos más repetidos en los
+  comentarios. Se pueden ver todas las palabras o solo los conceptos de arqueología, ciencia,
+  historia y la expedición. Ignora artículos, conectores, saludos, usuarios y nombres de
+  lugares genéricos, y respeta el filtro **Todos / Día 1–4**.
 - El modo **Densidad** respeta el filtro de día y la búsqueda; al elegir un lugar de la lista
   se vuelve a **Puntos** para abrir su detalle.
 - Buscador tolerante a mayúsculas y acentos, que también busca dentro de usuarios y
@@ -103,7 +108,7 @@ y luego **Actions → Publicar en GitHub Pages → Run workflow**.
 ```
 index.html                     Página del mapa
 styles.css                     Estilos, modo oscuro/claro y diseño adaptativo
-app.js                         Carga del GeoJSON y lógica del mapa
+app.js                         Carga del GeoJSON, mapa, estadísticas y nube de palabras
 localidades.geojson            Localidades y oyentes generados desde el chat
 scripts/generar_localidades.py Generador del GeoJSON a partir del chat
 scripts/diccionario_lugares.json Frases ya aprendidas para acelerar corridas

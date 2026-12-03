@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mapa Streaming Expedición Inka 2026</title>
-  <meta name="description" content="Mapa y estadísticas de la comunidad que siguió el streaming de Expedición Inka 2026: localidades, usuarios y comentarios de los 4 videos.">
+  <meta name="description" content="Mapa, estadísticas y nube de palabras de la comunidad que siguió el streaming de Expedición Inka 2026: localidades, usuarios y comentarios de los 4 videos.">
   <meta name="theme-color" content="#08080c">
   <script>
     try {
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <!-- Al cambiar styles.css o app.js, actualizar el ?v= para evitar la caché del navegador. -->
-  <link rel="stylesheet" href="styles.css?v=20261203a">
+  <link rel="stylesheet" href="styles.css?v=20261203b">
 </head>
 <body>
   <div id="map" aria-label="Mapa interactivo de localidades"></div>
@@ -57,6 +57,7 @@
     <div class="panel__tabs" id="panel-tabs" role="group" aria-label="Sección del panel">
       <button class="panel__tab is-active" type="button" data-tab="map" aria-pressed="true">Mapa</button>
       <button class="panel__tab" type="button" data-tab="stats" aria-pressed="false">Estadísticas</button>
+      <button class="panel__tab" type="button" data-tab="words" aria-pressed="false">Palabras</button>
     </div>
 
     <div class="search">
@@ -92,6 +93,16 @@
       <p class="stats__note" id="stats-note"></p>
     </section>
 
+    <section class="words" id="words" aria-labelledby="words-title" hidden>
+      <div class="words__modes" id="words-modes" role="group" aria-label="Filtrar la nube de palabras">
+        <button class="words__mode is-active" type="button" data-mode="all" aria-pressed="true">Todas</button>
+        <button class="words__mode" type="button" data-mode="concepts" aria-pressed="false">Solo conceptos</button>
+      </div>
+      <h2 class="stats__title" id="words-title">Palabras más mencionadas</h2>
+      <div class="words__cloud" id="words-cloud" role="list"></div>
+      <p class="stats__note" id="words-note"></p>
+    </section>
+
     <div class="panel__meta">
       <span id="count" aria-live="polite">Cargando localidades…</span>
       <button class="reset" id="reset" type="button">Ver todo el mapa</button>
@@ -123,6 +134,6 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
-  <script src="app.js?v=20261203a"></script>
+  <script src="app.js?v=20261203b"></script>
 </body>
 </html>

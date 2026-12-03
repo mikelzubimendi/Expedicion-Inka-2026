@@ -2,7 +2,7 @@
 
 // Subir APP_VERSION al cambiar app.js/styles.css (también en index.html).
 // Subir DATA_VERSION al regenerar localidades.geojson.
-const APP_VERSION = '20261203a';
+const APP_VERSION = '20261203b';
 const DATA_VERSION = '20261128c';
 const DATA_URL = 'localidades.geojson?v=' + DATA_VERSION;
 const STREAM_URL = 'https://www.youtube.com/watch?v=CtAJIkQDiyQ';
@@ -27,6 +27,11 @@ const ui = {
   statsTitle: document.getElementById('stats-title'),
   statsChart: document.getElementById('stats-chart'),
   statsNote: document.getElementById('stats-note'),
+  words: document.getElementById('words'),
+  wordsTitle: document.getElementById('words-title'),
+  wordsModes: document.getElementById('words-modes'),
+  wordsCloud: document.getElementById('words-cloud'),
+  wordsNote: document.getElementById('words-note'),
 };
 
 /* ---------------------------------------------------------------------------
@@ -429,7 +434,10 @@ let totalPeople = 0;
 let activeDay = '';
 let activeTab = 'map';
 let statsGroup = 'provincia';
+let wordsMode = 'all';
 let dataError = '';
+let locationWords = new Set();
+let usernameWords = new Set();
 
 function personHasDay(person, day) {
   if (!day) return true;
@@ -935,6 +943,7 @@ function setDay(day) {
   });
   applyFilter(ui.search.value);
   if (activeTab === 'stats') renderStats();
+  if (activeTab === 'words') renderWords();
   if (activePlace && activePlace.onMap && viewMode !== 'heat') {
     activePlace.marker.closePopup();
     activePlace.marker.openPopup();
@@ -1167,7 +1176,7 @@ function renderStats() {
 }
 
 function setTab(tab) {
-  activeTab = tab === 'stats' ? 'stats' : 'map';
+  activeTab = tab === 'stats' ? 'stats' : tab === 'words' ? 'words' : 'map';
 
   if (ui.tabs) {
     ui.tabs.querySelectorAll('.panel__tab').forEach((button) => {
@@ -1177,9 +1186,11 @@ function setTab(tab) {
     });
   }
 
-  if (ui.panel) ui.panel.classList.toggle('is-stats', activeTab === 'stats');
+  if (ui.panel) ui.panel.classList.toggle('is-secondary', activeTab !== 'map');
   if (ui.stats) ui.stats.hidden = activeTab !== 'stats';
+  if (ui.words) ui.words.hidden = activeTab !== 'words';
   if (activeTab === 'stats') renderStats();
+  else if (activeTab === 'words') renderWords();
   updateSheetOffset();
 }
 
@@ -1195,6 +1206,490 @@ function setStatsGroup(group) {
   }
 
   renderStats();
+}
+
+/* ---------------------------------------------------------------------------
+ * Nube de palabras
+ * ------------------------------------------------------------------------- */
+
+const WORD_LIMIT = 50;
+const WORD_CONCEPT_LIMIT = 40;
+const WORD_CONCEPT_BOOST = 2;
+const WORD_MIN_LENGTH = 4;
+const WORD_MAX_LENGTH = 24;
+
+// Palabras vacías, conectores, saludos y términos genéricos del chat. Se
+// comparan sin acentos y en minúsculas.
+const STOPWORDS = new Set(`
+a al algo algun alguna algunas alguno algunos ante antes aqui asi aun bajo bien cada como con contra cual cuales cuando de del desde donde dos el ella ellas ello ellos en entre era eramos eran eras eres es esa esas ese eso esos esta estaba estado estais estamos estan estar estas este esto estos estoy fue fueron ha habia han has hasta hay la las le les lo los mas me mi mis mucho mucha muchas muchos muy nada ni no nos nosotros o os otra otras otro otros para pero poco por porque que quien quienes se sea segun ser si sin sobre sois somos son soy su sus tal tambien tan te tengo ti tiene tienen todo toda todos todas tu tus un una uno unos vos vosotros y ya yo
+dia dias buenas buenos buen buena bueno hola holaa holis saludo saludos gracias felicitaciones felicidades aguante vamos vamo equipo genio genia genios grande grandes abrazo abrazos beso besos fuerza excelente exelente increible hermoso hermosa lindo linda emocion emocionante orgullo presente aca ahi alli alla hoy manana ayer ahora siempre nunca gente chicos chicas amigos familia casa ver viendo visto mirando escuchando escucho escucha audio sonido senal transmision streaming stream youtube vivo viva vivan dale jaja jajaja jajajaja jeje ok buenisimo espectacular maravilloso precioso tremendo capo capos crack idolo idola idolos comparto compartiendo acompanando acompanamos seguimos siguiendo conectado conectados trabajo trabajando trabajan hacer hacen hace haciendo hice hizo conocer conociendo quiero queremos puedo pueden podemos poder saber saben decir dice dicen comentario comentarios mensaje mensajes pregunta preguntas respuesta respuestas video videos canal programa entrevista hablar hablando contar contando mostrar mostrando pasar pasando lugar lugares sitio sitios parte cosa cosas momento vez veces forma manera tema temas gran pcia caba cute like yellow ciw ipp guille guillermo fede federico mayra maira aylen paula luis jose flor dario maria martin esposito guillermina emilio mili nancy carlos daniel diego laura sofia lucia valentina nicolas nico santi ramiro joaquin agustin agustina camila julieta martina saludame saludamefede interesante encanta genial exitos compartir puede ustedes nuestra nuestros nuestro tanto pasion experiencia esperando verlos sigan nacional gratuita explicacion fundacion microfono ano anos veo van amo importante mejor solo total totales justo paso encontrar cerca mientras cuanto tiempo muestren seguir maravilla super campana negro metal estudiar cuantos profe estudiantes felicito impresionante gusta viendolos arriba ojala aprender primer profesional profesionales escuchar ultimo jornada estuve valle espero habla sigo pongan porfa conocimiento pasado miro hagan suerte usan azara favor encontraron encuentran laburo bravo mira remera capital hicieron pasa vemos despues tener conoce cuenten personas seria tierra provincia pais ciudad pueblo localidad zona region fuerte amar amor conductora manden monton sabe termine vida viene clase corto dios encontrado ipem jajajaja poner quimivil visitar
+`.trim().split(/\s+/));
+
+// Variantes que se agrupan en un mismo concepto.
+const CONCEPT_ALIASES = {
+  arqueologia: 'arqueologia',
+  arqueologico: 'arqueologia',
+  arqueologica: 'arqueologia',
+  arqueologos: 'arqueologia',
+  arqueologas: 'arqueologia',
+  arqueologo: 'arqueologia',
+  arqueologa: 'arqueologia',
+  aribalo: 'aribalo',
+  aribalos: 'aribalo',
+  ciencia: 'ciencia',
+  ciencias: 'ciencia',
+  cientifico: 'cientifico',
+  cientifica: 'cientifico',
+  cientificos: 'cientifico',
+  cientificas: 'cientifico',
+  universidad: 'universidad',
+  universidades: 'universidad',
+  historia: 'historia',
+  historico: 'historia',
+  historica: 'historia',
+  historicos: 'historia',
+  historicas: 'historia',
+  inca: 'inca',
+  incas: 'inca',
+  inka: 'inca',
+  inkas: 'inca',
+  incaico: 'inca',
+  incaica: 'inca',
+  excavacion: 'excavacion',
+  excavaciones: 'excavacion',
+  excavar: 'excavar',
+  excavando: 'excavar',
+  excavaron: 'excavar',
+  excava: 'excavar',
+  museo: 'museo',
+  museos: 'museo',
+  investigacion: 'investigacion',
+  investigaciones: 'investigacion',
+  antropologia: 'antropologia',
+  antropologo: 'antropologia',
+  antropologa: 'antropologia',
+  antropologos: 'antropologia',
+  ceramica: 'ceramica',
+  ceramico: 'ceramica',
+  ceramicos: 'ceramica',
+  ceramicas: 'ceramica',
+  textil: 'textil',
+  textiles: 'textil',
+  momia: 'momia',
+  momias: 'momia',
+  fardo: 'fardo',
+  fardos: 'fardo',
+  shincal: 'shincal',
+  shinkal: 'shincal',
+  astronomia: 'astronomia',
+  astronomico: 'astronomia',
+  astronomica: 'astronomia',
+  ritual: 'ritual',
+  rituales: 'ritual',
+  cultura: 'cultura',
+  cultural: 'cultura',
+  culturales: 'cultura',
+  ancestro: 'ancestro',
+  ancestros: 'ancestro',
+  ancestral: 'ancestro',
+  ancestrales: 'ancestro',
+  yacimiento: 'yacimiento',
+  yacimientos: 'yacimiento',
+  expedicion: 'expedicion',
+  expediciones: 'expedicion',
+  hallazgo: 'hallazgo',
+  hallazgos: 'hallazgo',
+  escuela: 'escuela',
+  escuelas: 'escuela',
+  publica: 'publica',
+  publicas: 'publica',
+  pucara: 'pucara',
+  pucaras: 'pucara',
+  quipu: 'quipu',
+  quipus: 'quipu',
+  resto: 'resto',
+  restos: 'resto',
+  cuadricula: 'cuadricula',
+  cuadriculas: 'cuadricula',
+  dron: 'dron',
+  drones: 'dron',
+  camara: 'camara',
+  camaras: 'camara',
+  plano: 'plano',
+  planos: 'plano',
+  muro: 'muro',
+  muros: 'muro',
+  recinto: 'recinto',
+  recintos: 'recinto',
+  piedra: 'piedra',
+  piedras: 'piedra',
+  adobe: 'adobe',
+  adobes: 'adobe',
+  vasija: 'vasija',
+  vasijas: 'vasija',
+  fragmento: 'fragmento',
+  fragmentos: 'fragmento',
+  hueso: 'hueso',
+  huesos: 'hueso',
+  litico: 'litico',
+  liticos: 'litico',
+  metalurgia: 'metalurgia',
+  orfebreria: 'orfebreria',
+  textileria: 'textileria',
+  cesteria: 'cesteria',
+  pintura: 'pintura',
+  grabado: 'grabado',
+  petroglifo: 'petroglifo',
+  geoglifo: 'geoglifo',
+  andeneria: 'andeneria',
+  terraza: 'terraza',
+  terrazas: 'terraza',
+  acequia: 'acequia',
+  acequias: 'acequia',
+  solsticio: 'solsticio',
+  equinoccio: 'equinoccio',
+  arqueoastronomia: 'arqueoastronomia',
+  conservacion: 'conservacion',
+  restauracion: 'restauracion',
+  comunidad: 'comunidad',
+  comunidades: 'comunidad',
+  territorio: 'territorio',
+  territorios: 'territorio',
+  originario: 'originario',
+  originarios: 'originario',
+  originaria: 'originario',
+  originarias: 'originario',
+  derecho: 'derecho',
+  derechos: 'derecho',
+  tumba: 'tumba',
+  tumbas: 'tumba',
+  entierro: 'entierro',
+  entierros: 'entierro',
+  ofrenda: 'ofrenda',
+  ofrendas: 'ofrenda',
+  vivienda: 'vivienda',
+  viviendas: 'vivienda',
+  cantera: 'cantera',
+  canteras: 'cantera',
+  camino: 'camino',
+  caminos: 'camino',
+  profundidad: 'profundidad',
+  colegio: 'colegio',
+  colegios: 'colegio',
+  becario: 'becario',
+  becaria: 'becario',
+  becarios: 'becario',
+  doctor: 'doctor',
+  doctora: 'doctor',
+};
+
+const CONCEPT_LABELS = {
+  arqueologia: 'arqueología',
+  aribalo: 'aríbalo',
+  belen: 'Belén',
+  ciencia: 'ciencia',
+  cientifico: 'científicos',
+  universidad: 'universidad',
+  conicet: 'CONICET',
+  historia: 'historia',
+  inca: 'incas',
+  quechua: 'quechua',
+  andino: 'andino',
+  andes: 'Andes',
+  excavacion: 'excavación',
+  excavar: 'excavar',
+  patrimonio: 'patrimonio',
+  museo: 'museo',
+  investigacion: 'investigación',
+  antropologia: 'antropología',
+  ceramica: 'cerámica',
+  textil: 'textil',
+  momia: 'momias',
+  fardo: 'fardos',
+  shincal: 'Shincal',
+  arquitectura: 'arquitectura',
+  astronomia: 'astronomía',
+  calendario: 'calendario',
+  ritual: 'ritual',
+  cultura: 'cultura',
+  identidad: 'identidad',
+  memoria: 'memoria',
+  legado: 'legado',
+  ancestro: 'ancestros',
+  origen: 'origen',
+  evidencia: 'evidencia',
+  datacion: 'datación',
+  carbono: 'carbono',
+  estratigrafia: 'estratigrafía',
+  yacimiento: 'yacimiento',
+  expedicion: 'expedición',
+  hallazgo: 'hallazgo',
+  educacion: 'educación',
+  escuela: 'escuela',
+  publica: 'pública',
+  quilmes: 'Quilmes',
+  londres: 'Londres',
+  catamarca: 'Catamarca',
+  rioja: 'La Rioja',
+  pucara: 'pucará',
+  quipu: 'quipu',
+  unlp: 'UNLP',
+  resto: 'restos',
+  cuadricula: 'cuadrícula',
+  dron: 'dron',
+  camara: 'cámara',
+  lidar: 'LiDAR',
+  plano: 'plano',
+  muro: 'muros',
+  recinto: 'recinto',
+  piedra: 'piedras',
+  adobe: 'adobe',
+  vasija: 'vasijas',
+  fragmento: 'fragmento',
+  hueso: 'huesos',
+  litico: 'lítico',
+  obsidiana: 'obsidiana',
+  metalurgia: 'metalurgia',
+  orfebreria: 'orfebrería',
+  textileria: 'textilería',
+  cesteria: 'cestería',
+  pintura: 'pintura',
+  grabado: 'grabado',
+  petroglifo: 'petroglifo',
+  geoglifo: 'geoglifo',
+  andeneria: 'andenería',
+  terraza: 'terrazas',
+  acequia: 'acequia',
+  solsticio: 'solsticio',
+  equinoccio: 'equinoccio',
+  arqueoastronomia: 'arqueoastronomía',
+  conservacion: 'conservación',
+  restauracion: 'restauración',
+  comunidad: 'comunidad',
+  territorio: 'territorio',
+  originario: 'originarios',
+  derecho: 'derechos',
+  tumba: 'tumba',
+  entierro: 'entierro',
+  ofrenda: 'ofrenda',
+  vivienda: 'vivienda',
+  cantera: 'cantera',
+  camino: 'camino',
+  profundidad: 'profundidad',
+  colegio: 'colegio',
+  becario: 'becarios',
+  doctor: 'doctor',
+};
+
+const CONCEPTS = new Set(Object.keys(CONCEPT_LABELS));
+
+function wordTokens(text) {
+  return String(text).match(/\p{L}+/gu) || [];
+}
+
+function normalizeWord(raw) {
+  return raw
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function collapseRepeats(word) {
+  return word.replace(/(.)\1{2,}/g, '$1');
+}
+
+function cleanCommentText(text) {
+  return String(text)
+    .replace(/https?:\/\/\S+|www\.\S+/gi, ' ')
+    .replace(/@[\w.-]+/g, ' ')
+    .replace(/UC[\w-]{10,}\/(?:(?!UC)[\w-])+/g, ' ')
+    .replace(/[\w-]{28,}/g, ' ');
+}
+
+function collectWordVocabulary() {
+  const locations = new Set();
+  const usernames = new Set();
+
+  const addWords = (set, text, minLength) => {
+    for (const raw of wordTokens(text)) {
+      const word = collapseRepeats(normalizeWord(raw));
+      if (word.length >= minLength) set.add(word);
+    }
+  };
+
+  for (const place of places) {
+    addWords(locations, place.name, 3);
+    addWords(locations, place.province, 3);
+    addWords(locations, place.country, 3);
+    for (const person of place.people) {
+      addWords(usernames, person.usuario.replace(/^@/, ''), 4);
+    }
+  }
+
+  locationWords = locations;
+  usernameWords = usernames;
+}
+
+function personWordComments(person) {
+  const message = (person.mensaje || '').trim();
+  const result = [];
+  const seen = new Set();
+
+  const add = (text) => {
+    const value = typeof text === 'string' ? text.trim() : '';
+    if (!value || value === message || seen.has(value)) return;
+    seen.add(value);
+    result.push(value);
+  };
+
+  if (activeDay) {
+    if (person.comentariosPorDia && person.comentariosPorDia[activeDay]) {
+      for (const comment of person.comentariosPorDia[activeDay]) add(comment);
+      return result;
+    }
+    if (!personHasDay(person, activeDay)) return result;
+    for (const comment of person.comentarios) add(comment);
+    return result;
+  }
+
+  if (person.comentariosPorDia) {
+    for (const comments of Object.values(person.comentariosPorDia)) {
+      for (const comment of comments) add(comment);
+    }
+  }
+  for (const comment of person.comentarios) add(comment);
+  return result;
+}
+
+function buildWords() {
+  const counts = new Map();
+  const displays = new Map();
+  let commentCount = 0;
+
+  for (const place of places) {
+    for (const person of place.people) {
+      if (activeDay && !personHasDay(person, activeDay)) continue;
+      for (const comment of personWordComments(person)) {
+        commentCount += 1;
+        const cleaned = cleanCommentText(comment);
+
+        for (const raw of wordTokens(cleaned)) {
+          const word = collapseRepeats(normalizeWord(raw));
+          if (word.length < WORD_MIN_LENGTH || word.length > WORD_MAX_LENGTH) continue;
+          if (STOPWORDS.has(word)) continue;
+          if (word.startsWith('saluda')) continue;
+          if (/^(ja|je|ji|jo|ju)+$/.test(word)) continue;
+
+          const canonical = CONCEPT_ALIASES[word] || word;
+          const concept = CONCEPTS.has(canonical);
+
+          if (!concept) {
+            if (usernameWords.has(word) || locationWords.has(word)) continue;
+            if (!/[aeiou]/.test(word)) continue;
+            if (/[bcdfghjklmnpqrstvwxyz]{4,}/.test(word)) continue;
+            if (/[wkxz]/.test(word)) continue;
+          }
+
+          counts.set(canonical, (counts.get(canonical) || 0) + 1);
+          if (!displays.has(canonical)) displays.set(canonical, raw.toLowerCase());
+        }
+      }
+    }
+  }
+
+  return { counts, displays, commentCount };
+}
+
+function renderWords() {
+  if (!ui.wordsCloud) return;
+
+  const { counts, displays, commentCount } = buildWords();
+  const conceptOnly = wordsMode === 'concepts';
+
+  const entries = Array.from(counts.entries())
+    .map(([key, count]) => {
+      const concept = CONCEPTS.has(key);
+      return {
+        key,
+        count,
+        concept,
+        label: concept ? (CONCEPT_LABELS[key] || key) : (displays.get(key) || key),
+        weight: count * (concept ? WORD_CONCEPT_BOOST : 1),
+      };
+    })
+    .filter((item) => !conceptOnly || item.concept)
+    .sort((a, b) => (b.weight - a.weight) || a.label.localeCompare(b.label, 'es'));
+
+  const selected = entries.slice(0, conceptOnly ? WORD_CONCEPT_LIMIT : WORD_LIMIT);
+
+  ui.wordsTitle.textContent = conceptOnly ? 'Conceptos más mencionados' : 'Palabras más mencionadas';
+  if (activeDay) {
+    const suffix = document.createElement('span');
+    suffix.textContent = ' · ' + activeDay;
+    ui.wordsTitle.appendChild(suffix);
+  }
+
+  ui.wordsCloud.textContent = '';
+
+  if (!selected.length) {
+    const empty = document.createElement('p');
+    empty.className = 'stats__empty';
+    empty.textContent = dataError
+      ? 'No se pudieron cargar los datos.'
+      : places.length
+        ? 'No hay palabras para este filtro.'
+        : 'Cargando nube de palabras…';
+    ui.wordsCloud.appendChild(empty);
+    ui.wordsNote.textContent = '';
+    return;
+  }
+
+  const max = selected[0].weight || 1;
+  const min = selected[selected.length - 1].weight || 1;
+  const spread = max - min;
+  const fragment = document.createDocumentFragment();
+
+  for (const item of selected) {
+    const ratio = spread > 0 ? Math.sqrt((item.weight - min) / spread) : 1;
+    const size = item.concept ? 15 + ratio * 21 : 12 + ratio * 17;
+
+    const word = document.createElement('span');
+    word.className = 'word' + (item.concept ? ' word--concept' : '');
+    word.textContent = item.label;
+    word.style.fontSize = size.toFixed(1) + 'px';
+    if (!item.concept) word.style.opacity = (0.55 + ratio * 0.4).toFixed(2);
+    word.setAttribute('role', 'listitem');
+    word.title = item.label + ' · ' + item.count + (item.count === 1 ? ' mención' : ' menciones');
+    word.setAttribute('aria-label', word.title);
+    fragment.appendChild(word);
+  }
+
+  ui.wordsCloud.appendChild(fragment);
+
+  const notes = [];
+  notes.push(commentCount + (commentCount === 1 ? ' comentario analizado' : ' comentarios analizados'));
+  notes.push(activeDay ? 'de ' + activeDay + '.' : 'de todos los días.');
+  notes.push('Se quitaron artículos, conectores, saludos y palabras genéricas.');
+  if (conceptOnly) {
+    notes.push('Solo se muestran términos de arqueología, ciencia, historia y la expedición.');
+  } else {
+    notes.push('Los términos destacados remiten a conceptos de la expedición.');
+  }
+  ui.wordsNote.textContent = notes.join(' ');
+}
+
+function setWordsMode(mode) {
+  wordsMode = mode === 'concepts' ? 'concepts' : 'all';
+
+  if (ui.wordsModes) {
+    ui.wordsModes.querySelectorAll('.words__mode').forEach((button) => {
+      const on = button.dataset.mode === wordsMode;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  renderWords();
 }
 
 // Mantiene los controles de Leaflet por encima de la hoja inferior en celulares.
@@ -1219,6 +1714,7 @@ function showError(message) {
   ui.empty.textContent = message;
   ui.list.hidden = true;
   if (activeTab === 'stats') renderStats();
+  if (activeTab === 'words') renderWords();
 }
 
 function init(data) {
@@ -1272,6 +1768,7 @@ function init(data) {
     .sort((a, b) => a.name.localeCompare(b.name, 'es'));
 
   totalPeople = places.reduce((total, place) => total + place.people.length, 0);
+  collectWordVocabulary();
 
   const metadata = data.metadata && typeof data.metadata === 'object' ? data.metadata : {};
   const days = Array.isArray(metadata.dias) && metadata.dias.length ? metadata.dias : collectDays();
@@ -1314,6 +1811,7 @@ function init(data) {
   updateHeat();
   fitHomePlaces(false);
   if (activeTab === 'stats') renderStats();
+  if (activeTab === 'words') renderWords();
 }
 
 /* ---------------------------------------------------------------------------
@@ -1368,6 +1866,12 @@ if (ui.tabs) {
 if (ui.statsGroups) {
   ui.statsGroups.querySelectorAll('.stats__group-btn').forEach((button) => {
     button.addEventListener('click', () => setStatsGroup(button.dataset.group));
+  });
+}
+
+if (ui.wordsModes) {
+  ui.wordsModes.querySelectorAll('.words__mode').forEach((button) => {
+    button.addEventListener('click', () => setWordsMode(button.dataset.mode));
   });
 }
 
