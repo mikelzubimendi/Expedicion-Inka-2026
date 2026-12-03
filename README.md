@@ -40,10 +40,11 @@ en los comentarios del chat.
 - Pestaña **Estadísticas** con tarjetas de totales y gráficos de barras por **provincia**,
   **localidad**, **país** y **día**. Respeta el filtro de día y permite ver de un vistazo
   dónde se concentra la comunidad.
-- Pestaña **Palabras** con una nube ponderada de los términos más repetidos en los
-  comentarios. Se pueden ver todas las palabras o solo los conceptos de arqueología, ciencia,
-  historia y la expedición. Ignora artículos, conectores, saludos, usuarios y nombres de
-  lugares genéricos, y respeta el filtro **Todos / Día 1–4**.
+- Pestaña **Palabras** con una nube donde el tamaño de cada término refleja su cantidad de
+  menciones, combinando orientaciones horizontales y verticales y una paleta de colores. Se
+  pueden ver todas las palabras o solo los conceptos de arqueología, ciencia, historia y la
+  expedición. Ignora artículos, conectores, saludos, usuarios y nombres de lugares genéricos,
+  y respeta el filtro **Todos / Día 1–4**.
 - El modo **Densidad** respeta el filtro de día y la búsqueda; al elegir un lugar de la lista
   se vuelve a **Puntos** para abrir su detalle.
 - Buscador tolerante a mayúsculas y acentos, que también busca dentro de usuarios y
@@ -122,6 +123,7 @@ scripts/README.md              Uso y formato del generador
 - [Leaflet](https://leafletjs.com/),
   [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) y
   [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat).
+- [wordcloud2.js](https://github.com/timdream/wordcloud2.js) para la nube de palabras.
 - Mapa base de [OpenStreetMap](https://www.openstreetmap.org/copyright), con un filtro CSS para
   el modo oscuro.
 - Imágenes satelitales de [Esri](https://www.esri.com/).

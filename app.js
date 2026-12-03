@@ -2,7 +2,7 @@
 
 // Subir APP_VERSION al cambiar app.js/styles.css (también en index.html).
 // Subir DATA_VERSION al regenerar localidades.geojson.
-const APP_VERSION = '20261203b';
+const APP_VERSION = '20261203c';
 const DATA_VERSION = '20261128c';
 const DATA_URL = 'localidades.geojson?v=' + DATA_VERSION;
 const STREAM_URL = 'https://www.youtube.com/watch?v=CtAJIkQDiyQ';
@@ -435,6 +435,8 @@ let activeDay = '';
 let activeTab = 'map';
 let statsGroup = 'provincia';
 let wordsMode = 'all';
+let wordCountsByLabel = new Map();
+let wordsResizeTimer = 0;
 let dataError = '';
 let locationWords = new Set();
 let usernameWords = new Set();
@@ -1214,7 +1216,7 @@ function setStatsGroup(group) {
 
 const WORD_LIMIT = 50;
 const WORD_CONCEPT_LIMIT = 40;
-const WORD_CONCEPT_BOOST = 2;
+const WORD_COLORS = 8;
 const WORD_MIN_LENGTH = 4;
 const WORD_MAX_LENGTH = 24;
 
@@ -1600,6 +1602,72 @@ function buildWords() {
   return { counts, displays, commentCount };
 }
 
+// El tamaño de cada palabra depende solo de sus menciones: las más repetidas
+// ocupan más espacio. La escala con raíz cuadrada evita que una palabra muy
+// frecuente opaque al resto.
+function wordSize(count, min, max) {
+  if (max <= min) return 24;
+  const ratio = Math.sqrt(Math.max(0, count - min) / (max - min));
+  return 12 + ratio * 30;
+}
+
+function wordColorIndex(key) {
+  let hash = 0;
+  const text = String(key);
+  for (let index = 0; index < text.length; index += 1) {
+    hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
+  }
+  return hash % WORD_COLORS;
+}
+
+function wordColor(key) {
+  return 'var(--cloud-' + (wordColorIndex(key) + 1) + ')';
+}
+
+function wordsCloudHeight(width) {
+  return Math.round(Math.min(600, Math.max(420, width * 1.65)));
+}
+
+function decorateWordSpans() {
+  if (!ui.wordsCloud) return;
+
+  for (const span of ui.wordsCloud.querySelectorAll('span.word')) {
+    const count = wordCountsByLabel.get(span.textContent);
+    span.setAttribute('role', 'listitem');
+    if (count == null) continue;
+
+    const title = span.textContent + ' · ' + count + (count === 1 ? ' mención' : ' menciones');
+    span.title = title;
+    span.setAttribute('aria-label', title);
+  }
+}
+
+function renderWordsFallback(selected, min, max) {
+  ui.wordsCloud.classList.add('is-fallback');
+  ui.wordsCloud.style.height = '';
+  ui.wordsCloud.textContent = '';
+
+  const fragment = document.createDocumentFragment();
+  selected.forEach((item, index) => {
+    const word = document.createElement('span');
+    word.className = 'word' + (item.concept ? ' word--concept' : '');
+    word.textContent = item.label;
+    word.style.fontSize = wordSize(item.count, min, max).toFixed(1) + 'px';
+    word.style.color = wordColor(item.key);
+    if (index >= 3 && item.key.length <= 9 && wordColorIndex(item.key) % 3 === 0) {
+      word.classList.add('word--vertical');
+    }
+
+    const title = item.label + ' · ' + item.count + (item.count === 1 ? ' mención' : ' menciones');
+    word.title = title;
+    word.setAttribute('role', 'listitem');
+    word.setAttribute('aria-label', title);
+    fragment.appendChild(word);
+  });
+
+  ui.wordsCloud.appendChild(fragment);
+}
+
 function renderWords() {
   if (!ui.wordsCloud) return;
 
@@ -1614,11 +1682,10 @@ function renderWords() {
         count,
         concept,
         label: concept ? (CONCEPT_LABELS[key] || key) : (displays.get(key) || key),
-        weight: count * (concept ? WORD_CONCEPT_BOOST : 1),
       };
     })
     .filter((item) => !conceptOnly || item.concept)
-    .sort((a, b) => (b.weight - a.weight) || a.label.localeCompare(b.label, 'es'));
+    .sort((a, b) => (b.count - a.count) || a.label.localeCompare(b.label, 'es'));
 
   const selected = entries.slice(0, conceptOnly ? WORD_CONCEPT_LIMIT : WORD_LIMIT);
 
@@ -1629,9 +1696,22 @@ function renderWords() {
     ui.wordsTitle.appendChild(suffix);
   }
 
+  const notes = [];
+  notes.push(commentCount + (commentCount === 1 ? ' comentario analizado' : ' comentarios analizados'));
+  notes.push(activeDay ? 'de ' + activeDay + '.' : 'de todos los días.');
+  notes.push('El tamaño refleja la cantidad de menciones.');
+  notes.push('Se quitaron artículos, conectores, saludos y palabras genéricas.');
+  if (conceptOnly) {
+    notes.push('Solo se muestran términos de arqueología, ciencia, historia y la expedición.');
+  }
+  ui.wordsNote.textContent = notes.join(' ');
+
+  ui.wordsCloud.classList.remove('is-fallback', 'is-empty');
   ui.wordsCloud.textContent = '';
 
   if (!selected.length) {
+    ui.wordsCloud.classList.add('is-empty');
+    ui.wordsCloud.style.height = '';
     const empty = document.createElement('p');
     empty.className = 'stats__empty';
     empty.textContent = dataError
@@ -1640,42 +1720,56 @@ function renderWords() {
         ? 'No hay palabras para este filtro.'
         : 'Cargando nube de palabras…';
     ui.wordsCloud.appendChild(empty);
-    ui.wordsNote.textContent = '';
     return;
   }
 
-  const max = selected[0].weight || 1;
-  const min = selected[selected.length - 1].weight || 1;
-  const spread = max - min;
-  const fragment = document.createDocumentFragment();
+  const max = selected[0].count || 1;
+  const min = selected[selected.length - 1].count || 1;
+  const width = ui.wordsCloud.clientWidth || 340;
+  const height = wordsCloudHeight(width);
 
-  for (const item of selected) {
-    const ratio = spread > 0 ? Math.sqrt((item.weight - min) / spread) : 1;
-    const size = item.concept ? 15 + ratio * 21 : 12 + ratio * 17;
+  wordCountsByLabel = new Map(selected.map((item) => [item.label, item.count]));
+  ui.wordsCloud.style.height = height + 'px';
 
-    const word = document.createElement('span');
-    word.className = 'word' + (item.concept ? ' word--concept' : '');
-    word.textContent = item.label;
-    word.style.fontSize = size.toFixed(1) + 'px';
-    if (!item.concept) word.style.opacity = (0.55 + ratio * 0.4).toFixed(2);
-    word.setAttribute('role', 'listitem');
-    word.title = item.label + ' · ' + item.count + (item.count === 1 ? ' mención' : ' menciones');
-    word.setAttribute('aria-label', word.title);
-    fragment.appendChild(word);
+  if (typeof WordCloud !== 'function' || !WordCloud.isSupported) {
+    renderWordsFallback(selected, min, max);
+    return;
   }
 
-  ui.wordsCloud.appendChild(fragment);
+  if (WordCloud.stop) WordCloud.stop();
 
-  const notes = [];
-  notes.push(commentCount + (commentCount === 1 ? ' comentario analizado' : ' comentarios analizados'));
-  notes.push(activeDay ? 'de ' + activeDay + '.' : 'de todos los días.');
-  notes.push('Se quitaron artículos, conectores, saludos y palabras genéricas.');
-  if (conceptOnly) {
-    notes.push('Solo se muestran términos de arqueología, ciencia, historia y la expedición.');
-  } else {
-    notes.push('Los términos destacados remiten a conceptos de la expedición.');
-  }
-  ui.wordsNote.textContent = notes.join(' ');
+  WordCloud(ui.wordsCloud, {
+    list: selected.map((item) => [item.label, item.count, item.key, item.concept ? 1 : 0]),
+    fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
+    weightFactor: (count) => wordSize(count, min, max),
+    color: (word, weight, fontSize, distance, theta, extra) => {
+      return wordColor(extra && extra[0] ? extra[0] : word);
+    },
+    fontWeight: (word, weight, fontSize, extra) => (extra && extra[1] ? 800 : 600),
+    classes: (word, weight, fontSize, extra) => {
+      return 'word' + (extra && extra[1] ? ' word--concept' : '');
+    },
+    gridSize: 7,
+    minSize: 0,
+    rotateRatio: 0.34,
+    minRotation: -Math.PI / 2,
+    maxRotation: -Math.PI / 2,
+    rotationSteps: 1,
+    shape: 'circle',
+    ellipticity: Math.min(1.65, Math.max(1, height / width)),
+    shuffle: false,
+    drawOutOfBound: false,
+    // No conviene activar shrinkToFit: con una función de tamaño mínimo puede
+    // reintentar sin fin y colgar la pestaña. Las palabras que no entran se
+    // omiten, y el límite de palabras mantiene la nube despejada.
+    shrinkToFit: false,
+    clearCanvas: true,
+    backgroundColor: 'transparent',
+  });
+
+  // La librería pinta el fondo del contenedor; se restaura para que siga
+  // viéndose el fondo suave definido en la hoja de estilos.
+  ui.wordsCloud.style.backgroundColor = '';
 }
 
 function setWordsMode(mode) {
@@ -1874,6 +1968,19 @@ if (ui.wordsModes) {
     button.addEventListener('click', () => setWordsMode(button.dataset.mode));
   });
 }
+
+if (ui.wordsCloud) {
+  ui.wordsCloud.addEventListener('wordclouddrawn', decorateWordSpans);
+  ui.wordsCloud.addEventListener('wordcloudstop', decorateWordSpans);
+}
+
+window.addEventListener('resize', () => {
+  if (activeTab !== 'words') return;
+  window.clearTimeout(wordsResizeTimer);
+  wordsResizeTimer = window.setTimeout(() => {
+    if (activeTab === 'words') renderWords();
+  }, 180);
+});
 
 /* ---------------------------------------------------------------------------
  * Arranque

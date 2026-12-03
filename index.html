@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <!-- Al cambiar styles.css o app.js, actualizar el ?v= para evitar la caché del navegador. -->
-  <link rel="stylesheet" href="styles.css?v=20261203b">
+  <link rel="stylesheet" href="styles.css?v=20261203c">
 </head>
 <body>
   <div id="map" aria-label="Mapa interactivo de localidades"></div>
@@ -99,7 +99,7 @@
         <button class="words__mode" type="button" data-mode="concepts" aria-pressed="false">Solo conceptos</button>
       </div>
       <h2 class="stats__title" id="words-title">Palabras más mencionadas</h2>
-      <div class="words__cloud" id="words-cloud" role="list"></div>
+      <div class="words__cloud" id="words-cloud" role="list" aria-label="Palabras mencionadas en los comentarios"></div>
       <p class="stats__note" id="words-note"></p>
     </section>
 
@@ -134,6 +134,7 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
-  <script src="app.js?v=20261203b"></script>
+  <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.3/src/wordcloud2.js" integrity="sha384-u5MoeP7iId/1yQx8f8/zcqsP99YhxCZvFoH6oeDF83VKVEr453M7FTJwkVy6b0Jo" crossorigin="anonymous"></script>
+  <script src="app.js?v=20261203c"></script>
 </body>
 </html>
