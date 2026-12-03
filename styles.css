@@ -312,6 +312,8 @@ html[data-theme="light"] .live:hover {
 .reset:focus-visible,
 .search__clear:focus-visible,
 .place:focus-visible,
+.panel__tab:focus-visible,
+.stats__group-btn:focus-visible,
 .theme-button:focus-visible {
   outline: 2px solid var(--accent-2);
   outline-offset: 2px;
@@ -346,6 +348,43 @@ html[data-theme="light"] .live:hover {
 .toggle:hover {
   color: var(--text);
   background: var(--toggle-hover);
+}
+
+/* Pestañas Mapa / Estadísticas */
+
+.panel__tabs {
+  display: flex;
+  gap: 2px;
+  margin: 0 18px 10px;
+  padding: 2px;
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.panel__tab {
+  flex: 1;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.panel__tab:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.panel__tab.is-active {
+  color: #fff;
+  background: rgba(255, 77, 46, 0.9);
 }
 
 /* Búsqueda */
@@ -515,6 +554,202 @@ html[data-theme="light"] .live:hover {
   font-size: 10px;
   line-height: 1.4;
   color: var(--faint);
+}
+
+/* --------------------------------------------------------------------------
+ * Estadísticas
+ * ----------------------------------------------------------------------- */
+
+/* En la pestaña de estadísticas se ocultan los controles que solo afectan al
+ * mapa; el filtro de día se mantiene porque también filtra los gráficos. */
+.panel.is-stats .search,
+.panel.is-stats .view-mode,
+.panel.is-stats .view-hint,
+.panel.is-stats .panel__meta,
+.panel.is-stats .results,
+.panel.is-stats .cta {
+  display: none;
+}
+
+.stats {
+  flex: 1;
+  min-height: 0;
+  padding: 0 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+.stats::-webkit-scrollbar {
+  width: 8px;
+}
+
+.stats::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: content-box;
+}
+
+.stats::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+  background-clip: content-box;
+}
+
+.stats__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 4px 14px;
+}
+
+.stat-card {
+  padding: 10px 12px;
+  background: var(--person-bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.stat-card__value {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card__label {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.stats__groups {
+  display: flex;
+  gap: 6px;
+  margin: 0 4px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stats__groups::-webkit-scrollbar {
+  display: none;
+}
+
+.stats__group-btn {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.stats__group-btn:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.stats__group-btn.is-active {
+  color: #fff;
+  background: rgba(255, 77, 46, 0.9);
+  border-color: rgba(255, 77, 46, 0.9);
+}
+
+.stats__title {
+  margin: 0 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.stats__title span {
+  font-weight: 600;
+  color: var(--faint);
+}
+
+.stats__chart {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 4px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(64px, 36%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+}
+
+.bar__label {
+  overflow: hidden;
+  font-weight: 500;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar__track {
+  height: 8px;
+  overflow: hidden;
+  background: var(--input-bg);
+  border-radius: 999px;
+}
+
+.bar__fill {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px;
+}
+
+.bar__value {
+  min-width: 2.4em;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar.is-active .bar__label {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.bar.is-active .bar__fill {
+  background: linear-gradient(90deg, var(--accent-2), #ffd24a);
+}
+
+.stats__note {
+  margin: 13px 4px 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+.stats__empty {
+  margin: 20px 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
 }
 
 /* Meta */
@@ -1169,6 +1404,10 @@ html[data-theme="light"] .leaflet-control-layers-toggle {
     margin: 0 14px 8px;
   }
 
+  .panel__tabs {
+    margin: 0 14px 8px;
+  }
+
   .days {
     margin: 0 14px 8px;
   }
@@ -1189,14 +1428,24 @@ html[data-theme="light"] .leaflet-control-layers-toggle {
     padding: 0 8px 10px;
   }
 
+  .stats {
+    padding: 0 10px 12px;
+  }
+
+  .panel.is-stats {
+    max-height: 82vh;
+  }
+
   .panel.is-collapsed {
     max-height: none;
   }
 
+  .panel.is-collapsed .panel__tabs,
   .panel.is-collapsed .search,
   .panel.is-collapsed .days,
   .panel.is-collapsed .view-mode,
   .panel.is-collapsed .view-hint,
+  .panel.is-collapsed .stats,
   .panel.is-collapsed .panel__meta,
   .panel.is-collapsed .results,
   .panel.is-collapsed .cta {

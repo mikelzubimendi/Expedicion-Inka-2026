@@ -2,7 +2,7 @@
 
 // Subir APP_VERSION al cambiar app.js/styles.css (también en index.html).
 // Subir DATA_VERSION al regenerar localidades.geojson.
-const APP_VERSION = '20261130c';
+const APP_VERSION = '20261203a';
 const DATA_VERSION = '20261128c';
 const DATA_URL = 'localidades.geojson?v=' + DATA_VERSION;
 const STREAM_URL = 'https://www.youtube.com/watch?v=CtAJIkQDiyQ';
@@ -11,6 +11,7 @@ const THEME_KEY = 'mapa-inka-theme';
 const ui = {
   panel: document.getElementById('panel'),
   toggle: document.getElementById('toggle'),
+  tabs: document.getElementById('panel-tabs'),
   search: document.getElementById('search'),
   clear: document.getElementById('clear'),
   days: document.getElementById('days'),
@@ -20,6 +21,12 @@ const ui = {
   reset: document.getElementById('reset'),
   viewMode: document.getElementById('view-mode'),
   viewHint: document.getElementById('view-hint'),
+  stats: document.getElementById('stats'),
+  statsCards: document.getElementById('stats-cards'),
+  statsGroups: document.getElementById('stats-groups'),
+  statsTitle: document.getElementById('stats-title'),
+  statsChart: document.getElementById('stats-chart'),
+  statsNote: document.getElementById('stats-note'),
 };
 
 /* ---------------------------------------------------------------------------
@@ -420,6 +427,9 @@ let places = [];
 let activePlace = null;
 let totalPeople = 0;
 let activeDay = '';
+let activeTab = 'map';
+let statsGroup = 'provincia';
+let dataError = '';
 
 function personHasDay(person, day) {
   if (!day) return true;
@@ -924,6 +934,7 @@ function setDay(day) {
     button.setAttribute('aria-pressed', String(on));
   });
   applyFilter(ui.search.value);
+  if (activeTab === 'stats') renderStats();
   if (activePlace && activePlace.onMap && viewMode !== 'heat') {
     activePlace.marker.closePopup();
     activePlace.marker.openPopup();
@@ -971,6 +982,221 @@ function buildDayFilter(days, videos) {
   }
 }
 
+/* ---------------------------------------------------------------------------
+ * Estadísticas
+ * ------------------------------------------------------------------------- */
+
+const STAT_GROUPS = {
+  provincia: 'Oyentes por provincia',
+  localidad: 'Oyentes por localidad',
+  pais: 'Oyentes por país',
+  dia: 'Oyentes por día',
+};
+const STAT_PLACE_LIMIT = 15;
+
+function personDayList(person) {
+  if (Array.isArray(person.dias) && person.dias.length) return person.dias;
+  return person.dia ? [person.dia] : [];
+}
+
+function statsProvince(place) {
+  if (place.country !== 'Argentina') return null;
+  if (place.tipo === 'provincia') return place.name || place.province || null;
+  return place.province || 'Sin provincia';
+}
+
+function statsLabel(place, group) {
+  if (group === 'provincia') return statsProvince(place);
+  if (group === 'localidad') {
+    return place.tipo === 'pais' || place.tipo === 'provincia' ? null : place.name;
+  }
+  if (group === 'pais') return place.country || 'Sin país';
+  return null;
+}
+
+function statsBuckets(group) {
+  if (group === 'dia') {
+    const counts = new Map();
+    for (const place of places) {
+      for (const person of place.people) {
+        for (const day of personDayList(person)) {
+          counts.set(day, (counts.get(day) || 0) + 1);
+        }
+      }
+    }
+    const entries = [];
+    for (const day of collectDays()) {
+      if (counts.has(day)) entries.push([day, counts.get(day)]);
+    }
+    return { entries, total: entries.length };
+  }
+
+  const counts = new Map();
+  for (const place of places) {
+    const label = statsLabel(place, group);
+    if (!label) continue;
+    const count = placePeople(place).length;
+    if (!count) continue;
+    counts.set(label, (counts.get(label) || 0) + count);
+  }
+
+  const all = Array.from(counts.entries()).sort((a, b) => {
+    return (b[1] - a[1]) || a[0].localeCompare(b[0], 'es');
+  });
+  const entries = group === 'localidad' ? all.slice(0, STAT_PLACE_LIMIT) : all;
+  return { entries, total: all.length };
+}
+
+function renderStatsCards() {
+  let people = 0;
+  let placeCount = 0;
+  const provinces = new Set();
+  const countries = new Set();
+
+  for (const place of places) {
+    const count = placePeople(place).length;
+    if (!count) continue;
+    people += count;
+    placeCount += 1;
+    if (place.country) countries.add(place.country);
+    const province = statsProvince(place);
+    if (province) provinces.add(province);
+  }
+
+  const cards = [
+    { value: people, label: 'Oyentes' },
+    { value: placeCount, label: 'Lugares' },
+    { value: provinces.size, label: 'Provincias' },
+    { value: countries.size, label: 'Países' },
+  ];
+
+  ui.statsCards.textContent = '';
+  for (const card of cards) {
+    const el = document.createElement('div');
+    el.className = 'stat-card';
+    const value = document.createElement('span');
+    value.className = 'stat-card__value';
+    value.textContent = card.value.toLocaleString('es-AR');
+    const label = document.createElement('span');
+    label.className = 'stat-card__label';
+    label.textContent = card.label;
+    el.append(value, label);
+    ui.statsCards.appendChild(el);
+  }
+}
+
+function statsNoteText(total, shown) {
+  const notes = [];
+  if (statsGroup === 'provincia') {
+    notes.push('Solo se cuentan los lugares de Argentina.');
+  } else if (statsGroup === 'localidad') {
+    notes.push(shown < total
+      ? 'Se muestran los ' + shown + ' lugares con más oyentes de ' + total + '.'
+      : 'Se muestran los ' + total + ' lugares con oyentes.');
+    notes.push('No se incluyen las menciones que solo indicaron una provincia.');
+  } else if (statsGroup === 'pais') {
+    notes.push('Países con oyentes registrados.');
+  } else if (statsGroup === 'dia') {
+    notes.push('Cada oyente cuenta en cada día en que participó.');
+    if (activeDay) notes.push('El día seleccionado está resaltado.');
+  }
+  if (activeDay && statsGroup !== 'dia') notes.push('Filtro activo: ' + activeDay + '.');
+  return notes.join(' ');
+}
+
+function renderStats() {
+  if (!ui.statsChart) return;
+  renderStatsCards();
+
+  ui.statsTitle.textContent = STAT_GROUPS[statsGroup] || STAT_GROUPS.provincia;
+  if (activeDay && statsGroup !== 'dia') {
+    const suffix = document.createElement('span');
+    suffix.textContent = ' · ' + activeDay;
+    ui.statsTitle.appendChild(suffix);
+  }
+
+  const buckets = statsBuckets(statsGroup);
+  ui.statsChart.textContent = '';
+
+  if (!buckets.entries.length) {
+    const empty = document.createElement('p');
+    empty.className = 'stats__empty';
+    empty.textContent = dataError
+      ? 'No se pudieron cargar los datos.'
+      : places.length
+        ? 'No hay oyentes para este filtro.'
+        : 'Cargando estadísticas…';
+    ui.statsChart.appendChild(empty);
+    ui.statsNote.textContent = '';
+    return;
+  }
+
+  const max = buckets.entries.reduce((top, entry) => Math.max(top, entry[1]), 0) || 1;
+  const fragment = document.createDocumentFragment();
+
+  for (const [label, value] of buckets.entries) {
+    const row = document.createElement('div');
+    row.className = 'bar';
+    row.setAttribute('role', 'listitem');
+    row.setAttribute('aria-label', label + ': ' + value + (value === 1 ? ' oyente' : ' oyentes'));
+    if (statsGroup === 'dia' && label === activeDay) row.classList.add('is-active');
+
+    const name = document.createElement('span');
+    name.className = 'bar__label';
+    name.textContent = label;
+    name.title = label;
+
+    const track = document.createElement('span');
+    track.className = 'bar__track';
+    track.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('span');
+    fill.className = 'bar__fill';
+    fill.style.width = Math.max(2, Math.round((value / max) * 100)) + '%';
+    track.appendChild(fill);
+
+    const amount = document.createElement('span');
+    amount.className = 'bar__value';
+    amount.textContent = value.toLocaleString('es-AR');
+
+    row.append(name, track, amount);
+    fragment.appendChild(row);
+  }
+
+  ui.statsChart.appendChild(fragment);
+  ui.statsNote.textContent = statsNoteText(buckets.total, buckets.entries.length);
+}
+
+function setTab(tab) {
+  activeTab = tab === 'stats' ? 'stats' : 'map';
+
+  if (ui.tabs) {
+    ui.tabs.querySelectorAll('.panel__tab').forEach((button) => {
+      const on = button.dataset.tab === activeTab;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  if (ui.panel) ui.panel.classList.toggle('is-stats', activeTab === 'stats');
+  if (ui.stats) ui.stats.hidden = activeTab !== 'stats';
+  if (activeTab === 'stats') renderStats();
+  updateSheetOffset();
+}
+
+function setStatsGroup(group) {
+  statsGroup = STAT_GROUPS[group] ? group : 'provincia';
+
+  if (ui.statsGroups) {
+    ui.statsGroups.querySelectorAll('.stats__group-btn').forEach((button) => {
+      const on = button.dataset.group === statsGroup;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  renderStats();
+}
+
 // Mantiene los controles de Leaflet por encima de la hoja inferior en celulares.
 function updateSheetOffset() {
   document.documentElement.style.setProperty('--sheet-offset', ui.panel.offsetHeight + 16 + 'px');
@@ -987,13 +1213,16 @@ updateSheetOffset();
  * ------------------------------------------------------------------------- */
 
 function showError(message) {
+  dataError = message;
   ui.count.textContent = 'No se pudieron cargar los datos';
   ui.empty.hidden = false;
   ui.empty.textContent = message;
   ui.list.hidden = true;
+  if (activeTab === 'stats') renderStats();
 }
 
 function init(data) {
+  dataError = '';
   const features = Array.isArray(data.features) ? data.features : [];
 
   const points = features.filter((feature) => {
@@ -1084,6 +1313,7 @@ function init(data) {
   updatePopupPaddings();
   updateHeat();
   fitHomePlaces(false);
+  if (activeTab === 'stats') renderStats();
 }
 
 /* ---------------------------------------------------------------------------
@@ -1128,6 +1358,18 @@ if (ui.viewMode) {
   });
 }
 setViewMode(viewMode, false);
+
+if (ui.tabs) {
+  ui.tabs.querySelectorAll('.panel__tab').forEach((button) => {
+    button.addEventListener('click', () => setTab(button.dataset.tab));
+  });
+}
+
+if (ui.statsGroups) {
+  ui.statsGroups.querySelectorAll('.stats__group-btn').forEach((button) => {
+    button.addEventListener('click', () => setStatsGroup(button.dataset.group));
+  });
+}
 
 /* ---------------------------------------------------------------------------
  * Arranque

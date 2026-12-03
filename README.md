@@ -23,6 +23,8 @@ Cada marcador es una localidad. Al abrirlo se ve:
 La lista lateral se puede buscar por localidad, provincia, usuario o texto de un comentario.
 Los botones **Todos / Día 1 / Día 2 / Día 3 / Día 4** filtran los oyentes y comentarios de cada
 video, o los muestran todos juntos. El botón del encabezado lleva directo al streaming.
+El panel también tiene una pestaña **Estadísticas** con totales y gráficos de barras por
+provincia, localidad, país y día.
 
 ## Funcionalidades
 
@@ -34,6 +36,9 @@ video, o los muestran todos juntos. El botón del encabezado lleva directo al st
 - Tres modos de visualización: **Agrupados** (clustering por escala), **Puntos** (cada lugar
   como marcador individual, sin agrupar) y **Densidad** (mapa de calor que colorea según la
   cantidad de oyentes de cada lugar). La preferencia se recuerda en el navegador.
+- Pestaña **Estadísticas** con tarjetas de totales y gráficos de barras por **provincia**,
+  **localidad**, **país** y **día**. Respeta el filtro de día y permite ver de un vistazo
+  dónde se concentra la comunidad.
 - El modo **Densidad** respeta el filtro de día y la búsqueda; al elegir un lugar de la lista
   se vuelve a **Puntos** para abrir su detalle.
 - Buscador tolerante a mayúsculas y acentos, que también busca dentro de usuarios y
